@@ -217,6 +217,13 @@ ul.plain li b{color:var(--ink);font-weight:650}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* data screen: fill the laptop */
+.data-grid{display:grid;gap:0}
+@media (min-width:900px){
+  .data-grid{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:26px;align-items:start}
+  .data-col .sec + .sec{margin-top:18px}
+}
+
 </style>
 </head>
 <body>
@@ -1043,6 +1050,7 @@ function patientScreen(){
 /* ---------- data ---------- */
 function dataScreen(){
   return '<div class="prose"><div class="page-h"><h1>Data</h1><div class="sub">' + (S.source === "sample" ? "The built-in sample is fictional" : "Reading your export") + '</div></div>' +
+    '<div class="data-grid">' +
     '<div class="card" style="padding:16px"><div class="upload" id="uploadBox">' +
       '<label class="label" for="in-conversations" style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)">Conversation export (CSV)</label>' +
       '<input type="file" id="in-conversations" accept=".csv,text/csv" class="sr">' +
@@ -1050,7 +1058,8 @@ function dataScreen(){
       '<div class="state" id="uploadState">' + (S.source === "sample" ? "Using the sample export" : "Loaded " + fmtInt(S.model.conversations.length) + " enquiries") + '</div>' +
       '<button class="btn ghost sm" id="useSample" style="align-self:flex-start">Back to sample</button>' +
     '</div></div>' +
-    '<div class="sec"><div class="sec-h"><h2>How these figures are made</h2></div><div class="card" style="padding:4px 16px"><ul class="plain">' +
+    '<div class="data-col">' +
+    '<div class="sec" style="margin-top:0"><div class="sec-h"><h2>How these figures are made</h2></div><div class="card" style="padding:4px 16px"><ul class="plain">' +
       '<li><span><b>A reply time</b> counts only where the export has a first reply time. Blank means never answered.</span></li>' +
       '<li><span><b>Value</b> is the estimate on the treatment tag, not a quote given to a patient.</span></li>' +
       '<li><span><b>Waiting</b> runs to the last date in the export, not to today, so figures do not drift.</span></li>' +
@@ -1060,7 +1069,7 @@ function dataScreen(){
       '<li><span>It does not send messages. Replies typed here stay in the browser.</span></li>' +
       '<li><span>It does not connect to WhatsApp or Instagram. That needs a server and a phone number.</span></li>' +
       '<li><span>The sample export is fictional and labelled so.</span></li>' +
-    '</ul></div></div></div>';
+    '</ul></div></div></div></div></div>';
 }
 
 /* ---------- router ---------- */
