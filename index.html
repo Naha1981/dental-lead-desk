@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Crect x='7' y='16' width='5' height='10' fill='%2322c55e'/%3E%3Crect x='14' y='11' width='5' height='15' fill='%2322c55e'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23f59e0b'/%3E%3C/svg%3E">
+<title>Lead Desk — dental enquiry reply and drop-off analyst</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy-2:#132c4f; --ink:#0f172a; --muted:#5b6b82; --line:#dde3ec;
+    --page:#f4f6fa; --card:#ffffff; --accent:#1d4ed8; --accent-soft:#e8eefc;
+    --good:#15803d; --good-soft:#e7f5ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#a15c07; --warn-soft:#fdf3e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.01em}
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+  header.top{background:var(--navy);color:#fff;padding:26px 0 22px}
+  .top-inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb4d4;margin-bottom:8px}
+  header.top h1{font-size:27px;line-height:1.2;color:#fff}
+  header.top .sub{color:#c2d1e6;font-size:14px;margin-top:6px;max-width:640px}
+  .top-badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+  .badge.demo{background:#fbbf24;color:#3b2a00}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .asat{color:#c2d1e6;font-size:12px;text-align:right}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+  button{font:inherit;cursor:pointer}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:600;font-size:14px}
+  .btn:hover{border-color:#b9c4d6}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#1b45c0}
+  .btn.ghost{background:transparent;color:var(--navy);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+  .kpi .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  .kpi .v{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+  .kpi .n{font-size:12px;color:var(--muted);margin-top:3px}
+  .kpi.alert .v{color:var(--bad)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+  .card h2{font-size:17px;margin-bottom:4px}
+  .card .lead{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--navy);max-width:100%;text-align:left}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .answer{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .answer-head{padding:16px 18px;background:#f8fafd;border-bottom:1px solid var(--line)}
+  .answer-head .q{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+  .answer-head .h{font-size:19px;font-weight:700;margin-top:7px;line-height:1.35;letter-spacing:-.01em}
+  .answer-body{padding:18px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .tile{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
+  .tile .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .tile .v{font-size:19px;font-weight:700;margin-top:5px}
+  .tile.bad .v{color:var(--bad)} .tile.good .v{color:var(--good)}
+  .tile .n{font-size:12px;color:var(--muted);margin-top:2px}
+  .note{border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+  .note.guard{background:var(--warn-soft);border:1px solid #f2ddb8;color:#5c3a05}
+  .note.action{background:var(--accent-soft);border:1px solid #cddbf8;color:#12306e}
+  .note b{font-weight:700}
+  .note .lbl{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:4px;opacity:.85}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:#fafbfd}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .neg{color:var(--bad);font-weight:650}
+  .pos{color:var(--good);font-weight:650}
+  .muted{color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .chart{width:100%;min-width:560px;height:auto;display:block}
+  .chart-hint{display:none;font-size:12px;color:var(--muted);margin-top:6px}
+  @media (max-width:760px){ .chart-hint{display:block} }
+  #chartSuburb,#chartChannel,#ansChart{overflow-x:auto;overflow-y:hidden}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+  .upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .field{border:1px dashed #b9c4d6;border-radius:10px;padding:13px;background:#fbfcfe}
+  .field label{display:block;font-weight:700;font-size:13px;margin-bottom:3px}
+  .field .cols{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.45;margin-bottom:9px;word-break:break-word}
+  .field input[type=file]{font-size:12.5px;width:100%}
+  .field .state{font-size:12.5px;margin-top:7px}
+  .field.ok{border-color:#b7e0c4;background:#f6fdf8}
+  .field.err{border-color:#f0b8b3;background:#fdf7f7}
+  .checks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  .checks li{display:flex;gap:10px;font-size:13.5px;align-items:flex-start}
+  .checks .tick{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
+  .tick.ok{background:var(--good-soft);color:var(--good)}
+  .tick.flag{background:var(--warn-soft);color:var(--warn)}
+  .tick.bad{background:var(--bad-soft);color:var(--bad)}
+  footer.foot{margin-top:26px;color:var(--muted);font-size:12.5px;line-height:1.65}
+  footer.foot h3{font-size:13px;color:var(--ink);margin:18px 0 6px}
+  footer.foot ul{margin:6px 0 0;padding-left:18px}
+  .hidden{display:none !important}
+  .scroll{overflow-x:auto}
+  @media (max-width:1000px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .two,.upload-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    header.top h1{font-size:22px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .tiles{grid-template-columns:1fr}
+    .top-badges{align-items:flex-start}
+    .asat{text-align:left}
+  }
+
+  .triage label{display:block;font-weight:650;font-size:13px;color:#3c4a60;margin-bottom:6px}
+  .triage textarea{width:100%;max-width:720px;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+  .triage .btn{margin-top:10px}
+  .triage-out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .triage-out .t{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .triage-out .t .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .triage-out .t .v{font-size:16px;font-weight:700;margin-top:4px}
+  .triage-out .t .n{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .triage-out .t.hand{background:#fff7e6;border-color:#f2d08a}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <div class="brand">NahaLabs</div>
+      <h1>Lead Desk — dental enquiries</h1>
+      <div class="sub">Which expensive dental enquiries go cold before anyone answers, which branch is the bottleneck, and how much booked value is sitting in a callback that never happened. Built from the practice group's own conversation export.</div>
+    </div>
+    <div class="top-badges">
+      <span class="badge demo" id="dataBadge"><span class="dot"></span><span id="dataBadgeText">Demo workspace · fictional data</span></span>
+      <div class="asat" id="asAt">Records to —</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button class="btn primary" id="btnUpload">Load your own export</button>
+    <button class="btn" id="btnSample">Back to sample data</button>
+    <span class="muted" id="sourceNote" style="font-size:13px">Showing the built-in sample: one CSV export, 90 days, three branches, fictional.</span>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Headline figures"></section>
+
+  <section class="card" id="questions">
+    <h2>Four questions this workspace answers</h2>
+    <div class="lead">Every figure below is calculated from the conversation export: one row per enquiry, with its inbox, branch, treatment tag, booking status and first reply time.</div>
+    <div class="chips" id="chips" role="group" aria-label="Questions"></div>
+    <div class="answer">
+      <div class="answer-head">
+        <div class="q" id="ansQ">Question</div>
+        <div class="h" id="ansHead">—</div>
+      </div>
+      <div class="answer-body">
+        <div class="tiles" id="ansTiles"></div>
+        <div id="ansChart"></div>
+        <div class="chart-hint">Scroll the chart sideways to see the value labels.</div>
+        <div class="note guard" id="ansGuard"></div>
+        <div class="note action" id="ansAction"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>How long each branch takes to answer</h2>
+      <div class="lead">Middle reply time per branch: the point where half the enquiries were answered faster and half slower. Red bars are slower than 2 hours.</div>
+      <div id="chartBranch"></div>
+      <div class="chart-hint">Scroll the chart sideways to see the value labels.</div>
+      <div class="legend"><span><i style="background:var(--good)"></i>Under 2 hours</span><span><i style="background:var(--bad)"></i>Over 2 hours</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Branch by branch</h2>
+    <div class="lead">Enquiries, drop-offs, value lost to drop-offs, value waiting for a callback, and how many people are still waiting for any reply at all.</div>
+    <div class="scroll"><table id="tblBranch"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Inbox by inbox</h2>
+    <div class="lead">The three branch WhatsApp numbers, Instagram DMs and the website booking form, ranked by how much of what comes in is dropped.</div>
+    <div class="scroll"><table id="tblInbox"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Expensive enquiries that waited more than 2 hours</h2>
+    <div class="lead">Aligner and implant enquiries where the first reply took over 2 hours, or never came. Worst first.</div>
+    <div class="scroll"><table id="tblSlow"></table></div>
+    <div class="note guard" id="slowNote"></div>
+  </section>
+
+  <section class="card">
+    <h2>What the auto-reply would tag</h2>
+    <div class="lead">The bot's triage rules, run here exactly as written. Type an enquiry the way a patient writes it and see what the desk would tag, which branch team it would go to, and when it would hand the message to a person instead.</div>
+    <div class="triage">
+      <label for="in-msg">The enquiry</label>
+      <textarea id="in-msg" rows="3">Hi, do you do clear aligners at the Fourways branch? I'm on Discovery and would like a price.</textarea>
+      <button class="btn primary" id="btnTriage" type="button">Tag this enquiry</button>
+      <div class="triage-out" id="triageOut"></div>
+    </div>
+    <div class="note guard" id="triageNote"></div>
+  </section>
+
+  <section class="card">
+    <h2>Data checks</h2>
+    <div class="lead">What the export does and does not support. These checks run on every load, including your own file.</div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+
+  <section class="card hidden" id="uploadCard">
+    <h2>Load your own export</h2>
+    <div class="lead">One CSV, same columns as the sample. Nothing leaves this browser: the file is read here and never uploaded anywhere.</div>
+    <div class="upload-grid">
+      <div class="field" id="f-conv">
+        <label for="in-conv">conversations.csv</label>
+        <div class="cols">conversation_id, inbox, branch, contact_name, created_at, first_reply_at, status, treatment_interest, medical_aid, booking_status, estimated_value_zar, assigned_agent</div>
+        <input type="file" id="in-conv" accept=".csv,text/csv">
+        <div class="state muted">Not loaded — using sample</div>
+      </div>
+    </div>
+    <div class="note action" style="margin-top:16px">
+      <span class="lbl">How it reads your file</span>
+      Column names are matched loosely: spaces, capitals and underscores do not matter, and a few common aliases are accepted (for example first_reply_at for first_reply_at, treatment for treatment_interest). A file missing a required column is rejected with the column named, rather than half-read. Times may be written 2026-11-04 09:15 or 04/11/2026 09:15.
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h3>How the numbers are calculated</h3>
+    <ul>
+      <li>Reply time = first reply time minus the enquiry time, in minutes. A conversation with no first reply time counts as unanswered, never as a fast reply.</li>
+      <li>A first reply time earlier than the enquiry is a data-entry error. Those conversations are excluded from every reply-time figure and counted in Data checks.</li>
+      <li>"Over 2 hours" means a first reply later than 120 minutes, or no reply at all. The threshold is stated on the page so it can be argued with.</li>
+      <li>Expensive enquiries are those tagged Aligners or Implants. The tag comes from the export, not from this page reading the message text.</li>
+      <li>Value is the estimated treatment value attached to the treatment tag, not a quote given to a patient. The same tag carries the same figure for every enquiry.</li>
+      <li>Waiting time is measured from the enquiry to the last date in the export, not to today, so the figures do not drift after the export was taken.</li>
+      <li>Conversations with no branch are kept and shown as their own line. They are not spread across branches and not dropped, because an enquiry nobody owns is the finding, not the noise.</li>
+    </ul>
+    <h3>What this page is, and what it is not</h3>
+    <ul>
+      <li>This page is the reporting half: it reads the conversation export and answers the four questions in the browser, with no server and no login.</li>
+      <li>The desk itself (Chatwoot, the WhatsApp connection, the auto-reply bot) needs a server: Docker, Postgres, Redis and a small webhook service. That cannot run on free static hosting, and this page does not pretend to be it. The triage panel below runs the bot's actual tagging rules so the logic can be inspected, but the bot that sends replies is a server process.</li>
+      <li>The built-in sample is fictional data for a three-branch Johannesburg dental group: 186 enquiries over 90 days, five inboxes, four treatment tags. Names and amounts are invented to be realistic, and labelled as such at the top of the page.</li>
+      <li>Loading your own export replaces the sample in the browser. Nothing is uploaded, stored or sent anywhere.</li>
+    </ul>
+    <div style="margin-top:16px">NahaLabs · Lead Desk · built from the Chatwoot + Evolution API dental build spec.</div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+var SAMPLE = {
+  conversations: "conversation_id,inbox,branch,contact_name,created_at,first_reply_at,status,treatment_interest,medical_aid,booking_status,estimated_value_zar,assigned_agent\nCW-2100,Bryanston_WhatsApp,Bryanston,Patient 1,2026-11-09 16:05,2026-11-09 16:44,open,Root_Canal_Urgent,Bonitas,Awaiting_Callback,6500,Rethabile K\nCW-2101,Fourways_WhatsApp,Fourways,Patient 2,2026-10-04 15:40,2026-10-04 17:37,resolved,Checkup_Clean,Discovery,Confirmed_Chair,1200,Unassigned\nCW-2102,Bryanston_WhatsApp,Bryanston,Patient 3,2026-11-01 11:50,2026-11-01 11:58,resolved,Implants_HighValue,Bonitas,Confirmed_Chair,22000,Rethabile K\nCW-2103,Sandton_WhatsApp,Sandton,Patient 4,2026-10-16 16:51,2026-10-16 17:34,resolved,Aligners_HighValue,Bonitas,Confirmed_Chair,35000,Naledi M\nCW-2104,Website_Booking_Form,Unassigned,Patient 5,2026-10-28 09:10,2026-10-28 12:16,open,Aligners_HighValue,Cash,Awaiting_Callback,35000,Unassigned\nCW-2105,Sandton_WhatsApp,Sandton,Patient 6,2026-11-29 17:04,2026-11-29 17:43,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Naledi M\nCW-2106,Sandton_WhatsApp,Sandton,Patient 7,2026-10-28 10:10,,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Naledi M\nCW-2107,Fourways_WhatsApp,Fourways,Patient 8,2026-12-03 14:47,2026-12-03 18:50,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Unassigned\nCW-2108,Fourways_WhatsApp,Fourways,Patient 9,2026-11-08 17:45,2026-11-08 21:25,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Unassigned\nCW-2109,Bryanston_WhatsApp,Bryanston,Patient 10,2026-10-05 12:47,2026-10-05 13:02,resolved,Checkup_Clean,Discovery,Confirmed_Chair,1200,Rethabile K\nCW-2110,Bryanston_WhatsApp,Bryanston,Patient 11,2026-12-23 14:51,2026-12-23 15:05,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Rethabile K\nCW-2111,Fourways_WhatsApp,Fourways,Patient 12,2026-12-22 15:16,2026-12-22 16:40,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Unassigned\nCW-2112,Instagram_DMs,Sandton,Patient 13,2026-11-21 11:11,2026-11-21 13:58,resolved,Checkup_Clean,Bonitas,Confirmed_Chair,1200,Naledi M\nCW-2113,Instagram_DMs,Unassigned,Patient 14,2026-12-22 09:28,2026-12-22 16:25,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Unassigned\nCW-2114,Website_Booking_Form,Unassigned,Patient 15,2026-11-26 08:37,2026-11-26 12:15,resolved,Checkup_Clean,Bonitas,Dropped_No_Reply,1200,Unassigned\nCW-2115,Website_Booking_Form,Bryanston,Patient 16,2026-11-15 12:14,2026-11-15 16:08,resolved,Checkup_Clean,Discovery,Dropped_No_Reply,1200,Rethabile K\nCW-2116,Sandton_WhatsApp,Sandton,Patient 17,2026-11-22 10:57,2026-11-22 11:00,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Naledi M\nCW-2117,Website_Booking_Form,Bryanston,Patient 18,2026-11-28 09:11,2026-11-28 08:50,open,Root_Canal_Urgent,Unknown,Awaiting_Callback,6500,Rethabile K\nCW-2118,Fourways_WhatsApp,Fourways,Patient 19,2026-11-13 17:14,2026-11-13 20:06,resolved,Aligners_HighValue,Cash,Dropped_No_Reply,35000,Unassigned\nCW-2119,Fourways_WhatsApp,Fourways,Patient 20,2026-12-07 13:48,2026-12-07 16:13,open,Implants_HighValue,Unknown,Awaiting_Callback,22000,Unassigned\nCW-2120,Bryanston_WhatsApp,Bryanston,Patient 21,2026-11-18 17:39,2026-11-18 18:06,resolved,Checkup_Clean,Discovery,Confirmed_Chair,1200,Rethabile K\nCW-2121,Website_Booking_Form,Fourways,Patient 22,2026-11-28 09:29,2026-11-28 10:47,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Unassigned\nCW-2122,Website_Booking_Form,Unassigned,Patient 23,2026-10-29 13:19,2026-10-29 14:56,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Unassigned\nCW-2123,Website_Booking_Form,Bryanston,Patient 24,2026-12-10 10:58,2026-12-10 14:04,resolved,Aligners_HighValue,Cash,Confirmed_Chair,35000,Rethabile K\nCW-2124,Bryanston_WhatsApp,Bryanston,Patient 25,2026-10-18 12:11,2026-10-18 12:54,resolved,Checkup_Clean,Bonitas,Confirmed_Chair,1200,Rethabile K\nCW-2125,Sandton_WhatsApp,Sandton,Patient 26,2026-12-18 17:46,2026-12-18 18:22,resolved,Root_Canal_Urgent,Bonitas,Dropped_No_Reply,6500,Naledi M\nCW-2126,Instagram_DMs,Unassigned,Patient 27,2026-11-03 12:22,,resolved,Root_Canal_Urgent,Cash,Dropped_No_Reply,6500,Unassigned\nCW-2127,Fourways_WhatsApp,Fourways,Patient 28,2026-11-21 10:05,2026-11-21 12:59,open,Checkup_Clean,Discovery,Awaiting_Callback,1200,Unassigned\nCW-2128,Sandton_WhatsApp,Sandton,Patient 29,2026-10-04 09:57,2026-10-04 10:28,resolved,Implants_HighValue,Discovery,Confirmed_Chair,22000,Naledi M\nCW-2129,Sandton_WhatsApp,Sandton,Patient 30,2026-10-25 15:08,2026-10-25 15:25,resolved,Checkup_Clean,Discovery,Confirmed_Chair,1200,Naledi M\nCW-2130,Website_Booking_Form,Bryanston,Patient 31,2026-10-07 17:07,2026-10-07 20:24,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Rethabile K\nCW-2131,Sandton_WhatsApp,Sandton,Patient 32,2026-11-25 09:06,2026-11-25 09:11,resolved,Root_Canal_Urgent,Discovery,Dropped_No_Reply,6500,Naledi M\nCW-2132,Instagram_DMs,Sandton,Patient 33,2026-10-06 16:40,2026-10-07 00:02,open,Root_Canal_Urgent,Bonitas,Awaiting_Callback,6500,Naledi M\nCW-2133,Instagram_DMs,Unassigned,Patient 34,2026-11-20 10:51,,open,Checkup_Clean,Discovery,Awaiting_Callback,1200,Unassigned\nCW-2134,Bryanston_WhatsApp,Bryanston,Patient 35,2026-10-11 14:36,2026-10-11 14:57,resolved,Aligners_HighValue,Cash,Confirmed_Chair,35000,Rethabile K\nCW-2135,Bryanston_WhatsApp,Bryanston,Patient 36,2026-12-26 14:01,2026-12-26 14:06,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Rethabile K\nCW-2136,Instagram_DMs,Unassigned,Patient 37,2026-11-19 17:55,2026-11-20 05:33,open,Implants_HighValue,Bonitas,Awaiting_Callback,22000,Unassigned\nCW-2137,Instagram_DMs,Unassigned,Patient 38,2026-11-30 14:59,2026-11-30 18:12,resolved,Root_Canal_Urgent,Cash,Confirmed_Chair,6500,Unassigned\nCW-2138,Website_Booking_Form,Bryanston,Patient 39,2026-12-12 13:54,2026-12-12 15:37,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Rethabile K\nCW-2139,Bryanston_WhatsApp,Bryanston,Patient 40,2026-10-23 09:47,2026-10-23 09:50,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Rethabile K\nCW-2140,Sandton_WhatsApp,Sandton,Patient 41,2026-11-10 17:00,2026-11-10 17:17,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Naledi M\nCW-2141,Fourways_WhatsApp,Fourways,Patient 42,2026-12-03 09:23,2026-12-03 12:09,resolved,Implants_HighValue,Discovery,Dropped_No_Reply,22000,Unassigned\nCW-2142,Website_Booking_Form,Unassigned,Patient 43,2026-12-22 12:58,2026-12-22 13:21,resolved,Implants_HighValue,Unknown,Dropped_No_Reply,22000,Unassigned\nCW-2143,Bryanston_WhatsApp,Bryanston,Patient 44,2026-10-07 09:27,2026-10-07 09:57,resolved,Root_Canal_Urgent,Cash,Confirmed_Chair,6500,Rethabile K\nCW-2144,Fourways_WhatsApp,Fourways,Patient 45,2026-12-24 14:28,2026-12-24 16:39,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Unassigned\nCW-2145,Sandton_WhatsApp,Sandton,Patient 46,2026-11-17 15:20,2026-11-17 15:39,resolved,Aligners_HighValue,Discovery,Confirmed_Chair,35000,Naledi M\nCW-2146,Sandton_WhatsApp,Sandton,Patient 47,2026-11-13 14:03,2026-11-13 14:18,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Naledi M\nCW-2147,Instagram_DMs,Bryanston,Patient 48,2026-10-13 13:07,2026-10-13 15:29,resolved,Implants_HighValue,Cash,Confirmed_Chair,22000,Rethabile K\nCW-2148,Instagram_DMs,Fourways,Patient 49,2026-10-25 14:38,2026-10-25 19:08,open,Root_Canal_Urgent,Cash,Awaiting_Callback,6500,Unassigned\nCW-2149,Website_Booking_Form,Unassigned,Patient 50,2026-11-06 12:00,2026-11-06 13:51,resolved,Checkup_Clean,Discovery,Confirmed_Chair,1200,Unassigned\nCW-2150,Sandton_WhatsApp,Sandton,Patient 51,2026-10-26 15:55,2026-10-26 16:29,resolved,Implants_HighValue,Bonitas,Dropped_No_Reply,22000,Naledi M\nCW-2151,Website_Booking_Form,Unassigned,Patient 52,2026-10-05 17:17,2026-10-05 17:38,resolved,Implants_HighValue,Cash,Confirmed_Chair,22000,Unassigned\nCW-2152,Fourways_WhatsApp,Fourways,Patient 53,2026-10-08 16:45,2026-10-08 20:20,open,Root_Canal_Urgent,Bonitas,Awaiting_Callback,6500,Unassigned\nCW-2153,Instagram_DMs,Bryanston,Patient 54,2026-11-07 11:02,,resolved,Implants_HighValue,Cash,Dropped_No_Reply,22000,Rethabile K\nCW-2154,Fourways_WhatsApp,Fourways,Patient 55,2026-10-07 15:56,,resolved,Implants_HighValue,Unknown,Dropped_No_Reply,22000,Unassigned\nCW-2155,Sandton_WhatsApp,Sandton,Patient 56,2026-11-20 17:17,2026-11-20 17:33,open,Root_Canal_Urgent,Unknown,Awaiting_Callback,6500,Naledi M\nCW-2156,Website_Booking_Form,Unassigned,Patient 57,2026-11-01 12:00,,resolved,Root_Canal_Urgent,Discovery,Dropped_No_Reply,6500,Unassigned\nCW-2157,Website_Booking_Form,Unassigned,Patient 58,2026-11-16 12:24,2026-11-16 13:13,resolved,Root_Canal_Urgent,Cash,Dropped_No_Reply,6500,Unassigned\nCW-2158,Sandton_WhatsApp,Sandton,Patient 59,2026-11-19 10:48,2026-11-19 11:27,open,Checkup_Clean,Discovery,Awaiting_Callback,1200,Naledi M\nCW-2159,Fourways_WhatsApp,Fourways,Patient 60,2026-11-08 08:49,2026-11-08 12:34,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Unassigned\nCW-2160,Sandton_WhatsApp,Sandton,Patient 61,2026-12-10 11:40,2026-12-10 12:08,resolved,Aligners_HighValue,Bonitas,Confirmed_Chair,35000,Naledi M\nCW-2161,Sandton_WhatsApp,Sandton,Patient 62,2026-12-14 09:10,2026-12-14 09:24,resolved,Implants_HighValue,Cash,Confirmed_Chair,22000,Naledi M\nCW-2162,Fourways_WhatsApp,Fourways,Patient 63,2026-12-11 16:44,2026-12-11 17:28,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Unassigned\nCW-2163,Bryanston_WhatsApp,Bryanston,Patient 64,2026-10-01 11:24,2026-10-01 11:18,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Rethabile K\nCW-2164,Website_Booking_Form,Fourways,Patient 65,2026-12-28 14:59,2026-12-28 23:49,open,Aligners_HighValue,Bonitas,Awaiting_Callback,35000,Unassigned\nCW-2165,Bryanston_WhatsApp,Bryanston,Patient 66,2026-12-22 11:30,,resolved,Root_Canal_Urgent,Unknown,Dropped_No_Reply,6500,Rethabile K\nCW-2166,Bryanston_WhatsApp,Bryanston,Patient 67,2026-11-25 15:18,2026-11-25 15:50,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Rethabile K\nCW-2167,Fourways_WhatsApp,Fourways,Patient 68,2026-10-29 10:38,2026-10-29 13:22,open,Aligners_HighValue,Cash,Awaiting_Callback,35000,Unassigned\nCW-2168,Instagram_DMs,Bryanston,Patient 69,2026-12-26 14:29,2026-12-26 21:30,resolved,Root_Canal_Urgent,Unknown,Dropped_No_Reply,6500,Rethabile K\nCW-2169,Instagram_DMs,Unassigned,Patient 70,2026-10-07 10:34,,open,Checkup_Clean,Unknown,Awaiting_Callback,1200,Unassigned\nCW-2170,Fourways_WhatsApp,Fourways,Patient 71,2026-11-17 13:41,2026-11-17 17:31,resolved,Aligners_HighValue,Cash,Dropped_No_Reply,35000,Unassigned\nCW-2171,Instagram_DMs,Unassigned,Patient 72,2026-10-05 09:14,2026-10-05 14:40,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Unassigned\nCW-2172,Fourways_WhatsApp,Fourways,Patient 73,2026-10-23 11:02,2026-10-23 14:47,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Unassigned\nCW-2173,Instagram_DMs,Sandton,Patient 74,2026-10-20 17:19,2026-10-20 22:19,open,Aligners_HighValue,Cash,Awaiting_Callback,35000,Naledi M\nCW-2174,Website_Booking_Form,Bryanston,Patient 75,2026-11-22 15:56,2026-11-22 16:34,open,Root_Canal_Urgent,Cash,Awaiting_Callback,6500,Rethabile K\nCW-2175,Instagram_DMs,Unassigned,Patient 76,2026-11-28 15:28,2026-11-28 22:09,resolved,Implants_HighValue,Cash,Confirmed_Chair,22000,Unassigned\nCW-2176,Fourways_WhatsApp,Fourways,Patient 77,2026-10-10 16:17,2026-10-10 18:28,open,Checkup_Clean,Unknown,Awaiting_Callback,1200,Unassigned\nCW-2177,Sandton_WhatsApp,Sandton,Patient 78,2026-12-02 15:09,2026-12-02 15:28,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Naledi M\nCW-2178,Sandton_WhatsApp,Sandton,Patient 79,2026-10-09 16:56,2026-10-09 17:21,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Naledi M\nCW-2179,Sandton_WhatsApp,Sandton,Patient 80,2026-11-18 10:28,2026-11-18 11:01,resolved,Checkup_Clean,Discovery,Dropped_No_Reply,1200,Naledi M\nCW-2180,Instagram_DMs,Unassigned,Patient 81,2026-10-10 11:52,2026-10-10 15:35,open,Checkup_Clean,Discovery,Awaiting_Callback,1200,Unassigned\nCW-2181,Instagram_DMs,Unassigned,Patient 82,2026-10-28 16:45,2026-10-29 00:43,resolved,Implants_HighValue,Cash,Confirmed_Chair,22000,Unassigned\nCW-2182,Fourways_WhatsApp,Fourways,Patient 83,2026-11-29 16:48,2026-11-29 17:58,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Unassigned\nCW-2183,Fourways_WhatsApp,Fourways,Patient 84,2026-11-20 13:40,2026-11-20 17:37,open,Aligners_HighValue,Cash,Awaiting_Callback,35000,Unassigned\nCW-2184,Sandton_WhatsApp,Sandton,Patient 85,2026-12-28 16:30,,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Naledi M\nCW-2185,Bryanston_WhatsApp,Bryanston,Patient 86,2026-12-07 16:25,2026-12-07 17:02,resolved,Implants_HighValue,Unknown,Dropped_No_Reply,22000,Rethabile K\nCW-2186,Fourways_WhatsApp,Fourways,Patient 87,2026-10-04 13:40,2026-10-04 16:38,resolved,Implants_HighValue,Discovery,Dropped_No_Reply,22000,Unassigned\nCW-2187,Bryanston_WhatsApp,Bryanston,Patient 88,2026-12-10 15:35,2026-12-10 15:41,open,Root_Canal_Urgent,Discovery,Awaiting_Callback,6500,Rethabile K\nCW-2188,Fourways_WhatsApp,Fourways,Patient 89,2026-10-28 10:20,2026-10-28 13:55,resolved,Aligners_HighValue,Cash,Dropped_No_Reply,35000,Unassigned\nCW-2189,Instagram_DMs,Unassigned,Patient 90,2026-12-04 13:15,2026-12-04 20:20,open,Checkup_Clean,Bonitas,Awaiting_Callback,1200,Unassigned\nCW-2190,Instagram_DMs,Sandton,Patient 91,2026-11-14 17:23,2026-11-15 01:13,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Naledi M\nCW-2191,Fourways_WhatsApp,Fourways,Patient 92,2026-11-26 16:24,2026-11-26 19:24,open,Checkup_Clean,Unknown,Awaiting_Callback,1200,Unassigned\nCW-2192,Bryanston_WhatsApp,Bryanston,Patient 93,2026-11-06 14:53,2026-11-06 15:38,open,Implants_HighValue,Discovery,Awaiting_Callback,22000,Rethabile K\nCW-2193,Fourways_WhatsApp,Fourways,Patient 94,2026-11-12 10:31,2026-11-12 11:52,resolved,Root_Canal_Urgent,Cash,Confirmed_Chair,6500,Unassigned\nCW-2194,Website_Booking_Form,Unassigned,Patient 95,2026-11-21 09:47,2026-11-21 11:00,resolved,Aligners_HighValue,Discovery,Confirmed_Chair,35000,Unassigned\nCW-2195,Website_Booking_Form,Sandton,Patient 96,2026-11-20 12:33,2026-11-20 16:07,resolved,Aligners_HighValue,Cash,Confirmed_Chair,35000,Naledi M\nCW-2196,Website_Booking_Form,Bryanston,Patient 97,2026-11-29 16:44,2026-11-29 21:02,open,Root_Canal_Urgent,Cash,Awaiting_Callback,6500,Rethabile K\nCW-2197,Sandton_WhatsApp,Sandton,Patient 98,2026-11-12 14:40,2026-11-12 14:47,resolved,Checkup_Clean,Bonitas,Confirmed_Chair,1200,Naledi M\nCW-2198,Website_Booking_Form,Fourways,Patient 99,2026-12-10 16:41,2026-12-10 17:01,resolved,Aligners_HighValue,Cash,Confirmed_Chair,35000,Unassigned\nCW-2199,Fourways_WhatsApp,Fourways,Patient 100,2026-11-03 15:07,2026-11-03 16:40,open,Root_Canal_Urgent,Unknown,Awaiting_Callback,6500,Unassigned\nCW-2200,Bryanston_WhatsApp,Bryanston,Patient 101,2026-10-02 13:58,2026-10-02 14:37,resolved,Implants_HighValue,Discovery,Confirmed_Chair,22000,Rethabile K\nCW-2201,Fourways_WhatsApp,Fourways,Patient 102,2026-10-30 15:51,2026-10-30 18:21,resolved,Checkup_Clean,Discovery,Dropped_No_Reply,1200,Unassigned\nCW-2202,Fourways_WhatsApp,Fourways,Patient 103,2026-10-09 14:04,2026-10-09 15:53,resolved,Root_Canal_Urgent,Cash,Confirmed_Chair,6500,Unassigned\nCW-2203,Website_Booking_Form,Unassigned,Patient 104,2026-10-12 08:13,2026-10-12 10:36,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Unassigned\nCW-2204,Instagram_DMs,Sandton,Patient 105,2026-12-12 09:38,2026-12-12 11:24,resolved,Checkup_Clean,Unknown,Dropped_No_Reply,1200,Naledi M\nCW-2205,Sandton_WhatsApp,Sandton,Patient 106,2026-12-16 13:17,2026-12-16 13:21,open,Implants_HighValue,Bonitas,Awaiting_Callback,22000,Naledi M\nCW-2206,Fourways_WhatsApp,Fourways,Patient 107,2026-10-06 15:02,2026-10-06 18:54,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Unassigned\nCW-2207,Website_Booking_Form,Bryanston,Patient 108,2026-12-01 14:52,2026-12-01 16:30,resolved,Root_Canal_Urgent,Cash,Dropped_No_Reply,6500,Rethabile K\nCW-2208,Bryanston_WhatsApp,Bryanston,Patient 109,2026-10-18 11:25,2026-10-18 11:31,resolved,Root_Canal_Urgent,Discovery,Confirmed_Chair,6500,Rethabile K\nCW-2209,Instagram_DMs,Bryanston,Patient 110,2026-10-14 17:35,2026-10-14 19:49,resolved,Implants_HighValue,Cash,Dropped_No_Reply,22000,Rethabile K\nCW-2210,Instagram_DMs,Unassigned,Patient 111,2026-12-07 08:32,2026-12-07 10:15,open,Root_Canal_Urgent,Unknown,Awaiting_Callback,6500,Unassigned\nCW-2211,Sandton_WhatsApp,Sandton,Patient 112,2026-11-03 16:35,2026-11-03 16:56,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Naledi M\nCW-2212,Fourways_WhatsApp,Fourways,Patient 113,2026-11-11 16:25,2026-11-11 17:14,open,Checkup_Clean,Unknown,Awaiting_Callback,1200,Unassigned\nCW-2213,Bryanston_WhatsApp,Bryanston,Patient 114,2026-11-18 08:04,2026-11-18 08:08,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Rethabile K\nCW-2214,Website_Booking_Form,Unassigned,Patient 115,2026-11-10 15:16,2026-11-10 17:41,resolved,Implants_HighValue,Unknown,Dropped_No_Reply,22000,Unassigned\nCW-2215,Fourways_WhatsApp,Fourways,Patient 116,2026-11-23 15:02,2026-11-23 16:46,open,Checkup_Clean,Discovery,Awaiting_Callback,1200,Unassigned\nCW-2216,Bryanston_WhatsApp,Bryanston,Patient 117,2026-11-12 08:32,2026-11-12 09:16,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Rethabile K\nCW-2217,Website_Booking_Form,Bryanston,Patient 118,2026-11-28 17:48,2026-11-28 22:04,open,Implants_HighValue,Unknown,Awaiting_Callback,22000,Rethabile K\nCW-2218,Fourways_WhatsApp,Fourways,Patient 119,2026-10-16 08:40,2026-10-16 11:42,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Unassigned\nCW-2219,Bryanston_WhatsApp,Bryanston,Patient 120,2026-11-16 12:22,2026-11-16 12:35,resolved,Implants_HighValue,Unknown,Dropped_No_Reply,22000,Rethabile K\nCW-2220,Instagram_DMs,Fourways,Patient 121,2026-10-06 13:24,2026-10-06 18:21,resolved,Root_Canal_Urgent,Discovery,Confirmed_Chair,6500,Unassigned\nCW-2221,Website_Booking_Form,Sandton,Patient 122,2026-12-05 12:41,2026-12-05 12:29,open,Root_Canal_Urgent,Cash,Awaiting_Callback,6500,Naledi M\nCW-2222,Instagram_DMs,Unassigned,Patient 123,2026-12-06 15:08,2026-12-06 21:25,resolved,Aligners_HighValue,Bonitas,Dropped_No_Reply,35000,Unassigned\nCW-2223,Sandton_WhatsApp,Sandton,Patient 124,2026-11-26 11:58,2026-11-26 12:00,resolved,Aligners_HighValue,Discovery,Confirmed_Chair,35000,Naledi M\nCW-2224,Fourways_WhatsApp,Fourways,Patient 125,2026-10-07 10:10,2026-10-07 11:10,resolved,Checkup_Clean,Bonitas,Dropped_No_Reply,1200,Unassigned\nCW-2225,Website_Booking_Form,Unassigned,Patient 126,2026-10-02 09:27,2026-10-02 13:33,open,Implants_HighValue,Discovery,Awaiting_Callback,22000,Unassigned\nCW-2226,Fourways_WhatsApp,Fourways,Patient 127,2026-11-19 16:04,2026-11-19 16:48,resolved,Root_Canal_Urgent,Unknown,Dropped_No_Reply,6500,Unassigned\nCW-2227,Website_Booking_Form,Fourways,Patient 128,2026-10-28 17:33,2026-10-28 21:20,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Unassigned\nCW-2228,Bryanston_WhatsApp,Bryanston,Patient 129,2026-11-13 12:35,2026-11-13 12:49,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Rethabile K\nCW-2229,Bryanston_WhatsApp,Bryanston,Patient 130,2026-11-02 15:34,2026-11-02 16:03,open,Root_Canal_Urgent,Unknown,Awaiting_Callback,6500,Rethabile K\nCW-2230,Sandton_WhatsApp,Sandton,Patient 131,2026-11-30 08:14,2026-11-30 08:36,resolved,Root_Canal_Urgent,Bonitas,Confirmed_Chair,6500,Naledi M\nCW-2231,Website_Booking_Form,Fourways,Patient 132,2026-12-06 09:24,2026-12-06 11:33,resolved,Implants_HighValue,Bonitas,Confirmed_Chair,22000,Unassigned\nCW-2232,Sandton_WhatsApp,Sandton,Patient 133,2026-10-06 09:34,2026-10-06 10:21,resolved,Aligners_HighValue,Cash,Dropped_No_Reply,35000,Naledi M\nCW-2233,Sandton_WhatsApp,Sandton,Patient 134,2026-12-18 16:53,2026-12-18 16:57,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Naledi M\nCW-2234,Fourways_WhatsApp,Fourways,Patient 135,2026-10-23 11:00,2026-10-23 13:56,resolved,Root_Canal_Urgent,Bonitas,Confirmed_Chair,6500,Unassigned\nCW-2235,Sandton_WhatsApp,Sandton,Patient 136,2026-12-05 15:02,2026-12-05 15:12,resolved,Root_Canal_Urgent,Cash,Confirmed_Chair,6500,Naledi M\nCW-2236,Website_Booking_Form,Unassigned,Patient 137,2026-12-01 10:32,2026-12-01 13:50,resolved,Implants_HighValue,Cash,Dropped_No_Reply,22000,Unassigned\nCW-2237,Instagram_DMs,Unassigned,Patient 138,2026-12-13 10:49,2026-12-13 17:21,open,Root_Canal_Urgent,Cash,Awaiting_Callback,6500,Unassigned\nCW-2238,Instagram_DMs,Unassigned,Patient 139,2026-10-15 08:39,2026-10-15 16:05,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Unassigned\nCW-2239,Website_Booking_Form,Unassigned,Patient 140,2026-11-30 11:26,2026-11-30 15:24,open,Aligners_HighValue,Bonitas,Awaiting_Callback,35000,Unassigned\nCW-2240,Instagram_DMs,Fourways,Patient 141,2026-12-20 15:40,2026-12-21 02:40,resolved,Aligners_HighValue,Cash,Dropped_No_Reply,35000,Unassigned\nCW-2241,Fourways_WhatsApp,Fourways,Patient 142,2026-12-14 11:57,2026-12-14 13:41,resolved,Aligners_HighValue,Bonitas,Dropped_No_Reply,35000,Unassigned\nCW-2242,Fourways_WhatsApp,Fourways,Patient 143,2026-10-21 10:15,2026-10-21 11:19,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Unassigned\nCW-2243,Bryanston_WhatsApp,Bryanston,Patient 144,2026-10-17 09:45,2026-10-17 10:20,resolved,Root_Canal_Urgent,Cash,Dropped_No_Reply,6500,Rethabile K\nCW-2244,Sandton_WhatsApp,Sandton,Patient 145,2026-11-15 11:44,2026-11-15 12:13,open,Implants_HighValue,Bonitas,Awaiting_Callback,22000,Naledi M\nCW-2245,Fourways_WhatsApp,Fourways,Patient 146,2026-11-30 08:08,2026-11-30 11:27,open,Implants_HighValue,Cash,Awaiting_Callback,22000,Unassigned\nCW-2246,Bryanston_WhatsApp,Bryanston,Patient 147,2026-10-22 14:35,2026-10-22 15:16,resolved,Root_Canal_Urgent,Discovery,Confirmed_Chair,6500,Rethabile K\nCW-2247,Website_Booking_Form,Unassigned,Patient 148,2026-10-25 14:23,2026-10-25 16:55,resolved,Root_Canal_Urgent,Cash,Dropped_No_Reply,6500,Unassigned\nCW-2248,Website_Booking_Form,Unassigned,Patient 149,2026-12-10 15:14,2026-12-10 18:33,open,Checkup_Clean,Unknown,Awaiting_Callback,1200,Unassigned\nCW-2249,Sandton_WhatsApp,Sandton,Patient 150,2026-10-25 14:15,2026-10-25 14:25,resolved,Checkup_Clean,Unknown,Confirmed_Chair,1200,Naledi M\nCW-2250,Fourways_WhatsApp,Fourways,Patient 151,2026-11-04 17:41,2026-11-04 21:21,open,Aligners_HighValue,Cash,Awaiting_Callback,35000,Unassigned\nCW-2251,Bryanston_WhatsApp,Bryanston,Patient 152,2026-12-15 15:45,2026-12-15 15:55,resolved,Checkup_Clean,Unknown,Confirmed_Chair,1200,Rethabile K\nCW-2252,Instagram_DMs,Unassigned,Patient 153,2026-12-28 12:16,2026-12-28 15:17,resolved,Aligners_HighValue,Bonitas,Confirmed_Chair,35000,Unassigned\nCW-2253,Sandton_WhatsApp,Sandton,Patient 154,2026-11-25 08:24,2026-11-25 08:44,resolved,Implants_HighValue,Bonitas,Dropped_No_Reply,22000,Naledi M\nCW-2254,Website_Booking_Form,Bryanston,Patient 155,2026-12-01 16:27,,resolved,Root_Canal_Urgent,Discovery,Dropped_No_Reply,6500,Rethabile K\nCW-2255,Fourways_WhatsApp,Fourways,Patient 156,2026-11-10 10:33,2026-11-10 13:24,resolved,Implants_HighValue,Unknown,Dropped_No_Reply,22000,Unassigned\nCW-2256,Website_Booking_Form,Sandton,Patient 157,2026-11-04 09:57,2026-11-04 12:02,resolved,Checkup_Clean,Unknown,Confirmed_Chair,1200,Naledi M\nCW-2257,Sandton_WhatsApp,Sandton,Patient 158,2026-10-07 16:41,2026-10-07 17:07,resolved,Root_Canal_Urgent,Unknown,Confirmed_Chair,6500,Naledi M\nCW-2258,Instagram_DMs,Bryanston,Patient 159,2026-11-02 14:03,2026-11-02 13:46,open,Checkup_Clean,Bonitas,Awaiting_Callback,1200,Rethabile K\nCW-2259,Instagram_DMs,Sandton,Patient 160,2026-12-03 11:46,,resolved,Checkup_Clean,Discovery,Dropped_No_Reply,1200,Naledi M\nCW-2260,Sandton_WhatsApp,Sandton,Patient 161,2026-10-05 09:12,2026-10-05 09:14,resolved,Checkup_Clean,Discovery,Confirmed_Chair,1200,Naledi M\nCW-2261,Website_Booking_Form,Unassigned,Patient 162,2026-12-09 09:20,,resolved,Aligners_HighValue,Unknown,Dropped_No_Reply,35000,Unassigned\nCW-2262,Fourways_WhatsApp,Fourways,Patient 163,2026-12-14 16:05,2026-12-14 17:33,resolved,Aligners_HighValue,Discovery,Confirmed_Chair,35000,Unassigned\nCW-2263,Instagram_DMs,Bryanston,Patient 164,2026-10-27 08:12,2026-10-27 16:41,open,Root_Canal_Urgent,Bonitas,Awaiting_Callback,6500,Rethabile K\nCW-2264,Bryanston_WhatsApp,Bryanston,Patient 165,2026-10-06 14:31,2026-10-06 15:08,open,Implants_HighValue,Unknown,Awaiting_Callback,22000,Rethabile K\nCW-2265,Instagram_DMs,Unassigned,Patient 166,2026-10-23 13:13,2026-10-23 17:32,resolved,Aligners_HighValue,Bonitas,Dropped_No_Reply,35000,Unassigned\nCW-2266,Instagram_DMs,Sandton,Patient 167,2026-11-26 16:08,2026-11-26 21:58,resolved,Aligners_HighValue,Cash,Confirmed_Chair,35000,Naledi M\nCW-2267,Fourways_WhatsApp,Fourways,Patient 168,2026-12-29 16:11,2026-12-29 18:12,resolved,Implants_HighValue,Bonitas,Confirmed_Chair,22000,Unassigned\nCW-2268,Fourways_WhatsApp,Fourways,Patient 169,2026-10-31 17:31,2026-10-31 19:58,open,Checkup_Clean,Discovery,Awaiting_Callback,1200,Unassigned\nCW-2269,Bryanston_WhatsApp,Bryanston,Patient 170,2026-11-16 15:22,2026-11-16 16:33,resolved,Aligners_HighValue,Discovery,Confirmed_Chair,35000,Rethabile K\nCW-2270,Website_Booking_Form,Unassigned,Patient 171,2026-10-02 12:04,2026-10-02 12:24,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Unassigned\nCW-2271,Bryanston_WhatsApp,Bryanston,Patient 172,2026-10-11 15:57,2026-10-11 16:23,resolved,Root_Canal_Urgent,Discovery,Dropped_No_Reply,6500,Rethabile K\nCW-2272,Website_Booking_Form,Unassigned,Patient 173,2026-12-22 08:29,2026-12-22 08:53,open,Checkup_Clean,Unknown,Awaiting_Callback,1200,Unassigned\nCW-2273,Fourways_WhatsApp,Fourways,Patient 174,2026-11-13 10:07,2026-11-13 13:55,open,Checkup_Clean,Cash,Awaiting_Callback,1200,Unassigned\nCW-2274,Bryanston_WhatsApp,Bryanston,Patient 175,2026-10-22 11:04,2026-10-22 11:10,resolved,Checkup_Clean,Cash,Confirmed_Chair,1200,Rethabile K\nCW-2275,Website_Booking_Form,Fourways,Patient 176,2026-11-29 11:54,2026-11-29 14:55,open,Root_Canal_Urgent,Unknown,Awaiting_Callback,6500,Unassigned\nCW-2276,Website_Booking_Form,Bryanston,Patient 177,2026-11-04 13:41,2026-11-04 14:28,open,Aligners_HighValue,Cash,Awaiting_Callback,35000,Rethabile K\nCW-2277,Bryanston_WhatsApp,Bryanston,Patient 178,2026-10-01 11:56,2026-10-01 12:14,resolved,Implants_HighValue,Cash,Confirmed_Chair,22000,Rethabile K\nCW-2278,Sandton_WhatsApp,Sandton,Patient 179,2026-11-23 16:07,2026-11-23 16:21,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Naledi M\nCW-2279,Sandton_WhatsApp,Sandton,Patient 180,2026-11-27 12:45,2026-11-27 12:55,resolved,Aligners_HighValue,Cash,Confirmed_Chair,35000,Naledi M\nCW-2280,Sandton_WhatsApp,Sandton,Patient 181,2026-11-09 14:09,,resolved,Implants_HighValue,Unknown,Dropped_No_Reply,22000,Naledi M\nCW-2281,Fourways_WhatsApp,Fourways,Patient 182,2026-12-29 16:26,2026-12-29 17:22,resolved,Checkup_Clean,Cash,Dropped_No_Reply,1200,Unassigned\nCW-2282,Bryanston_WhatsApp,Bryanston,Patient 183,2026-10-01 16:43,2026-10-01 17:01,resolved,Aligners_HighValue,Unknown,Confirmed_Chair,35000,Rethabile K\nCW-2283,Sandton_WhatsApp,Sandton,Patient 184,2026-12-04 09:33,2026-12-04 09:39,resolved,Aligners_HighValue,Discovery,Dropped_No_Reply,35000,Naledi M\nCW-2284,Instagram_DMs,Unassigned,Patient 185,2026-10-02 09:56,2026-10-02 13:12,open,Aligners_HighValue,Unknown,Awaiting_Callback,35000,Unassigned\nCW-2285,Fourways_WhatsApp,Fourways,Patient 186,2026-10-06 11:25,2026-10-06 12:42,resolved,Root_Canal_Urgent,Cash,Confirmed_Chair,6500,Unassigned\n"
+};
+
+function normKey(h){ return String(h||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+function splitCSVLine(line){
+  var out=[], cur="", q=false;
+  for (var i=0;i<line.length;i++){
+    var c=line[i];
+    if (q){
+      if (c==='"'){ if (line[i+1]==='"'){cur+='"';i++;} else {q=false;} }
+      else cur+=c;
+    } else if (c==='"'){ q=true; }
+    else if (c===","){ out.push(cur); cur=""; }
+    else cur+=c;
+  }
+  out.push(cur);
+  return out;
+}
+function parseCSV(text){
+  text = String(text||"").replace(/^\uFEFF/,"");
+  var lines = text.split(/\r\n|\n|\r/).filter(function(l){ return l.trim()!==""; });
+  if (!lines.length) return {headers:[], rows:[]};
+  var raw = splitCSVLine(lines[0]).map(normKey);
+  var rows = [];
+  for (var i=1;i<lines.length;i++){
+    var cells = splitCSVLine(lines[i]);
+    var o = {};
+    for (var j=0;j<raw.length;j++) o[raw[j]] = (cells[j]!==undefined? cells[j].trim() : "");
+    rows.push(o);
+  }
+  return {headers:raw, rows:rows};
+}
+function pick(row, aliases){
+  for (var i=0;i<aliases.length;i++){ var k=normKey(aliases[i]); if (row[k]!==undefined && row[k]!=="") return row[k]; }
+  return "";
+}
+function has(row, aliases){
+  for (var i=0;i<aliases.length;i++){ if (row[normKey(aliases[i])]!==undefined) return true; }
+  return false;
+}
+function num(v){
+  if (v===null||v===undefined) return null;
+  var s = String(v).trim();
+  if (!s) return null;
+  s = s.replace(/[Rr\s\u00a0]/g,"").replace(/[Zz][Aa][Rr]$/,"");
+  var neg = /^\(.*\)$/.test(s) || /^-/.test(s);
+  s = s.replace(/[()]/g,"").replace(/^-/,"");
+  if (s==="") return null;
+  if (s.indexOf(",")>-1 && s.indexOf(".")>-1){
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g,"").replace(",",".");
+    else s = s.replace(/,/g,"");
+  } else if (s.indexOf(",")>-1){
+    s = /,\d{2}$/.test(s) ? s.replace(",",".") : s.replace(/,/g,"");
+  } else if (s.indexOf(".")>-1){
+    var parts = s.split(".");
+    if (parts.length>2) s = s.replace(/\./g,"");
+  }
+  var n = Number(s);
+  if (!isFinite(n)) return null;
+  return neg ? -n : n;
+}
+function fmtR(n, dp){
+  if (n===null||n===undefined||!isFinite(n)) return "—";
+  var neg = n < 0;
+  var v = Math.abs(n);
+  var s = (dp ? v.toFixed(dp) : String(Math.round(v)));
+  var bits = s.split(".");
+  bits[0] = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (neg?"-R":"R") + bits.join(",");
+}
+function fmtR0(n){ return fmtR(n,0); }
+function fmtPct(n, dp){ if (n===null||!isFinite(n)) return "—"; return (n).toFixed(dp===undefined?1:dp) + "%"; }
+function fmtInt(n){ if (n===null||!isFinite(n)) return "—"; return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+function esc(s){ return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function el(id){ return document.getElementById(id); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+function parseDate(s){
+  if (!s) return null;
+  var m = String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+  m = String(s).trim().match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/);
+  if (m) return new Date(Date.UTC(+m[3], +m[2]-1, +m[1]));
+  var d = new Date(s);
+  if (isNaN(d.getTime())) return null;
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+}
+function isoDate(d){ return d ? d.toISOString().slice(0,10) : ""; }
+function prettyDate(d){ if (!d) return "—"; return d.getUTCDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()]+" "+d.getUTCFullYear(); }
+function parseStamp(s){
+  if (!s) return null;
+  var t = String(s).trim();
+  if (!t) return null;
+  var m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5]));
+  m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+  m = t.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})[ ,T]+(\d{1,2}):(\d{2})/);
+  if (m) return new Date(Date.UTC(+m[3], +m[2]-1, +m[1], +m[4], +m[5]));
+  m = t.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/);
+  if (m) return new Date(Date.UTC(+m[3], +m[2]-1, +m[1]));
+  var d = new Date(t);
+  if (isNaN(d.getTime())) return null;
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes()));
+}
+function fmtMin(mins){
+  if (mins===null||!isFinite(mins)) return "—";
+  if (mins < 90) return Math.round(mins) + " min";
+  if (mins < 60*36) return (mins/60).toFixed(1) + " hrs";
+  return (mins/1440).toFixed(1) + " days";
+}
+function prettyStamp(d){
+  if (!d) return "—";
+  var hh = String(d.getUTCHours()).padStart(2,"0"), mm = String(d.getUTCMinutes()).padStart(2,"0");
+  return d.getUTCDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()]+" "+d.getUTCFullYear()+", "+hh+":"+mm;
+}
+
+function plural(n, one, many){ return fmtInt(n) + " " + (Math.round(n)===1 ? one : many); }
+
+var SPEC = {
+  conversations: {
+    name:"conversations.csv",
+    required: [["id",["conversationid","id","conversation"]],
+               ["inbox",["inbox","channel","inboxname"]],
+               ["created",["createdat","created","startedat","receivedat"]],
+               ["treatment",["treatmentinterest","treatment","treatmenttype"]],
+               ["booking",["bookingstatus","booking","outcome"]],
+               ["value",["estimatedvaluezar","estimatedvalue","value"]]],
+    optional: [["branch",["branch","clinic","location"]],
+               ["reply",["firstreplyat","firstreply","repliedat"]],
+               ["medical",["medicalaid","aid","payment"]],
+               ["agent",["assignedagent","agent","assignee"]],
+               ["contact",["contactname","contact","patient"]]]
+  }
+};
+function checkColumns(table, spec){
+  var missing = [];
+  for (var i=0;i<spec.required.length;i++){
+    var pair = spec.required[i], found = false;
+    for (var j=0;j<pair[1].length;j++){ if (table.headers.indexOf(normKey(pair[1][j]))>-1){ found=true; break; } }
+    if (!found) missing.push(pair[0]);
+  }
+  return missing;
+}
+function buildModel(raw){
+  var t = parseCSV(raw.conversations);
+  var errs = [];
+  var miss = checkColumns(t, SPEC.conversations);
+  if (miss.length) errs.push(SPEC.conversations.name + " is missing: " + miss.join(", "));
+  if (errs.length) return {errors: errs};
+  var rows = t.rows.map(function(r){
+    var created = parseStamp(pick(r,SPEC.conversations.required[2][1]));
+    var reply = parseStamp(pick(r,SPEC.conversations.optional[1][1]));
+    return { id: pick(r,SPEC.conversations.required[0][1]).trim(),
+             inbox: pick(r,SPEC.conversations.required[1][1]).trim() || "Unlabelled",
+             created: created,
+             reply: reply,
+             branch: (pick(r,SPEC.conversations.optional[0][1]) || "Unassigned").trim() || "Unassigned",
+             treatment: (pick(r,SPEC.conversations.required[3][1]) || "Unlabelled").trim(),
+             booking: (pick(r,SPEC.conversations.required[4][1]) || "Unknown").trim(),
+             value: num(pick(r,SPEC.conversations.required[5][1])),
+             medical: pick(r,SPEC.conversations.optional[2][1]).trim() || "—",
+             agent: pick(r,SPEC.conversations.optional[3][1]).trim() || "—",
+             contact: pick(r,SPEC.conversations.optional[4][1]).trim() || "—" };
+  });
+  return {conversations: rows, errors: [], counts:{rows: rows.length}};
+}
+
+var SLOW_HOURS = 2;
+var HIGH_VALUE = /aligner|implant/i;
+
+function analyse(m){
+  var asAt = null;
+  m.conversations.forEach(function(c){ if (c.created && (!asAt || c.created > asAt)) asAt = c.created; });
+
+  var bad = [], timed = [];
+  m.conversations.forEach(function(c){
+    c.minutes = null;
+    if (!c.reply || !c.created){ c.state = "unanswered"; return; }
+    var mins = (c.reply - c.created)/60000;
+    if (mins < 0){ c.state = "bad"; bad.push(c); return; }
+    c.minutes = mins; c.state = "answered"; timed.push(c);
+  });
+
+  function high(c){ return HIGH_VALUE.test(c.treatment); }
+  function slow(c){
+    if (c.state === "bad") return false;          /* unusable reply time, neither fast nor slow */
+    if (c.state === "unanswered") return true;    /* never answered counts as over the line */
+    return c.minutes > SLOW_HOURS*60;
+  }
+  function ageDays(c){ return (asAt && c.created) ? (asAt - c.created)/86400000 : null; }
+
+  var highValue = m.conversations.filter(high);
+  var slowHigh = highValue.filter(slow);
+  var neverAnswered = m.conversations.filter(function(c){ return c.state === "unanswered"; });
+
+  function group(list, keyFn){
+    var g = {};
+    list.forEach(function(c){
+      var k = keyFn(c);
+      var x = g[k] = g[k] || {key:k, n:0, value:0, dropped:0, droppedValue:0, waiting:0, waitingValue:0, unanswered:0, bad:0, replyMins:[]};
+      x.n++;
+      x.value += c.value || 0;
+      if (/drop/i.test(c.booking)){ x.dropped++; x.droppedValue += c.value || 0; }
+      if (/await|callback|pending/i.test(c.booking)){ x.waiting++; x.waitingValue += c.value || 0; }
+      if (c.state === "unanswered") x.unanswered++;
+      if (c.state === "bad") x.bad++;
+      if (c.minutes !== null) x.replyMins.push(c.minutes);
+    });
+    Object.keys(g).forEach(function(k){
+      var x = g[k];
+      x.dropRate = x.n ? x.dropped/x.n*100 : null;
+      x.replyMins.sort(function(a,b){ return a-b; });
+      x.median = x.replyMins.length ? x.replyMins[Math.floor(x.replyMins.length/2)] : null;
+      x.answered = x.replyMins.length;
+    });
+    return g;
+  }
+
+  var byBranch = group(m.conversations, function(c){ return c.branch; });
+  var byInbox = group(m.conversations, function(c){ return c.inbox; });
+  var slowByBranch = group(slowHigh, function(c){ return c.branch; });
+
+  function rows(g){ return Object.keys(g).map(function(k){ return g[k]; }); }
+  var branchRows = rows(byBranch).sort(function(a,b){ return (b.median||0)-(a.median||0); });
+  var inboxRows = rows(byInbox).sort(function(a,b){ return (b.dropRate||0)-(a.dropRate||0); });
+  var slowBranchRows = rows(slowByBranch).sort(function(a,b){ return b.value-a.value; });
+
+  var awaiting = m.conversations.filter(function(c){ return /await|callback|pending/i.test(c.booking); });
+  var awaitingValue = awaiting.reduce(function(a,c){ return a + (c.value||0); }, 0);
+  var oldestWaiting = awaiting.slice().sort(function(a,b){ return a.created - b.created; })[0];
+  var dropped = m.conversations.filter(function(c){ return /drop/i.test(c.booking); });
+  var droppedValue = dropped.reduce(function(a,c){ return a + (c.value||0); }, 0);
+
+  var slowList = slowHigh.slice().sort(function(a,b){
+    var av = a.minutes === null ? 1e9 : a.minutes, bv = b.minutes === null ? 1e9 : b.minutes;
+    return bv-av;
+  });
+
+  var medianAll = (function(){
+    var v = timed.map(function(c){ return c.minutes; }).sort(function(a,b){ return a-b; });
+    return v.length ? v[Math.floor(v.length/2)] : null;
+  })();
+
+  var noBranch = m.conversations.filter(function(c){ return c.branch === "Unassigned"; });
+  var checks = [];
+  checks.push({s:"ok", t:"Loaded " + fmtInt(m.conversations.length) + " conversations" + (asAt ? ", up to " + prettyStamp(asAt) : "") + "."});
+  checks.push({s:"ok", t:"A reply time is counted only where the export carries a first reply timestamp. A conversation with no reply is counted as unanswered, never as a fast reply."});
+  if (bad.length) checks.push({s:"flag", t:"A first reply time earlier than the enquiry itself appears on " + plural(bad.length, "conversation", "conversations") + ". Those rows are excluded from every reply-time figure and counted here, because a negative wait is a data-entry error, not a fast reply."});
+  if (noBranch.length) checks.push({s:"flag", t:plural(noBranch.length, "conversation carries", "conversations carry") + " no branch at all (branch reads Unassigned). They are kept in the totals and shown as their own line, because dropping them would hide enquiries nobody owns."});
+  checks.push({s:"flag", t:"Value is the estimated treatment value attached to the enquiry's treatment tag, not a quote given to a patient. It is what the enquiry is worth if it books, and it is the same figure for every enquiry with the same tag."});
+  checks.push({s:"ok", t:"Waiting time is measured from the enquiry to the last date in the export, not to today, so the figures do not drift after the export was taken."});
+  checks.push({s:"flag", t:"This page reads the conversation export. The inboxes themselves (Chatwoot, the WhatsApp connection, the auto-reply bot) need a server: Docker, Postgres, Redis and a webhook service. None of that runs in this browser."});
+
+  return {
+    asAt: asAt,
+    counts:{rows:m.conversations.length, highValue:highValue.length, unanswered:neverAnswered.length, badStamps:bad.length},
+    totals:{slowHighCount:slowHigh.length, slowHighValue:slowHigh.reduce(function(a,c){ return a + (c.value||0); }, 0),
+            awaitingCount:awaiting.length, awaitingValue:awaitingValue,
+            droppedCount:dropped.length, droppedValue:droppedValue,
+            medianAll:medianAll},
+    slowBranchRows:slowBranchRows, branchRows:branchRows, inboxRows:inboxRows,
+    slowList:slowList.slice(0,15), oldestWaiting:oldestWaiting || null,
+    checks:checks
+  };
+}
+
+function barChart(rows, opts){
+  opts = opts || {};
+  var w = 900, rowH = 34, padL = 250, padR = 24, padT = 6, padB = 6;
+  var h = padT + rows.length*rowH + padB;
+  var vals = rows.map(function(r){ return r.value; }).concat([0]);
+  var maxPos = Math.max.apply(null, vals);
+  var maxNeg = Math.min.apply(null, vals);
+  var plotW = w - padL - padR;
+  var negSpace = maxNeg < 0 ? 108 : 0;         /* room for the value label of a losing bar */
+  var posSpace = maxPos > 0 ? 108 : 0;
+  var usable = plotW - negSpace - posSpace;
+  var negW = maxNeg < 0 ? (Math.abs(maxNeg)/(Math.abs(maxNeg)+Math.max(maxPos,0.0001))) * usable : 0;
+  var posW = usable - negW;
+  var zero = padL + negSpace + negW;
+  var svg = ['<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opts.label||"")+'">'];
+  rows.forEach(function(r,i){
+    var y = padT + i*rowH;
+    var len = r.value < 0 ? (Math.abs(r.value)/(Math.abs(maxNeg)||1))*negW : (r.value/(maxPos||1))*posW;
+    var x1 = r.value < 0 ? zero - len : zero + len;
+    var x = Math.min(zero, x1);
+    var col = r.value < 0 ? "var(--bad)" : (opts.color || "var(--good)");
+    var lbl = r.label.length > 34 ? r.label.slice(0,33)+"…" : r.label;
+    svg.push('<text x="'+(padL-16)+'" y="'+(y+rowH/2+4.5)+'" text-anchor="end" font-size="13" fill="#3c4a60">'+esc(lbl)+'</text>');
+    svg.push('<rect x="'+x.toFixed(1)+'" y="'+(y+8)+'" width="'+Math.max(len,0.8).toFixed(1)+'" height="'+(rowH-16)+'" rx="3" fill="'+col+'"></rect>');
+    var tx = r.value < 0 ? x1-7 : x1+7;
+    var anchor = r.value < 0 ? "end" : "start";
+    svg.push('<text x="'+tx.toFixed(1)+'" y="'+(y+rowH/2+4.5)+'" text-anchor="'+anchor+'" font-size="12.5" font-weight="650" fill="#0f172a">'+esc(r.text)+'</text>');
+  });
+  svg.push('<line x1="'+zero.toFixed(1)+'" y1="'+padT+'" x2="'+zero.toFixed(1)+'" y2="'+(h-padB)+'" stroke="#c8d2e0" stroke-width="1"></line>');
+  svg.push('</svg>');
+  return svg.join("");
+}
+
+var STATE = { model:null, analysis:null, question:0, sourceLabel:"sample" };
+
+var QUESTIONS = [
+  {q:"Which expensive enquiries waited more than 2 hours for a reply, and at which branch?"},
+  {q:"How much booked value is sitting in a callback that never happened?"},
+  {q:"Which inbox loses the most enquiries?"},
+  {q:"How fast does each branch answer, and who is still waiting for any reply?"}
+];
+
+function tile(k, v, n, cls){
+  return '<div class="tile ' + (cls||"") + '"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div>' + (n?'<div class="n">' + esc(n) + '</div>':'') + '</div>';
+}
+function clean(s){ return esc(String(s).replace(/_/g," ")); }
+
+function renderKpis(a){
+  var rows = [
+    {k:"Enquiries in the export", v:fmtInt(a.counts.rows), n:fmtInt(a.counts.highValue) + " aligner or implant", cls:""},
+    {k:"Middle reply time", v:fmtMin(a.totals.medianAll), n:"across every inbox", cls:""},
+    {k:"Expensive enquiries over 2 hours", v:fmtInt(a.totals.slowHighCount), n:fmtR0(a.totals.slowHighValue) + " of value waiting", cls:a.totals.slowHighCount?"alert":""},
+    {k:"Waiting for a callback", v:fmtR0(a.totals.awaitingValue), n:plural(a.totals.awaitingCount, "enquiry still open", "enquiries still open"), cls:a.totals.awaitingCount?"alert":""},
+    {k:"Dropped, no reply", v:fmtR0(a.totals.droppedValue), n:plural(a.totals.droppedCount, "enquiry lost", "enquiries lost"), cls:a.totals.droppedValue?"alert":""},
+    {k:"Never answered at all", v:fmtInt(a.counts.unanswered), n:"no first reply on record", cls:a.counts.unanswered?"alert":""}
+  ];
+  el("kpis").innerHTML = rows.map(function(r){
+    return '<div class="kpi ' + r.cls + '"><div class="k">' + esc(r.k) + '</div><div class="v">' + r.v + '</div><div class="n">' + esc(r.n) + '</div></div>';
+  }).join("");
+}
+
+function answer(i, a){
+  var t = el("ansTiles"), g = el("ansGuard"), act = el("ansAction"), ch = el("ansChart"), head = el("ansHead");
+  ch.innerHTML = ""; act.className = "note action"; act.innerHTML = "";
+
+  if (i===0){
+    var worst = a.slowBranchRows[0];
+    head.textContent = fmtInt(a.totals.slowHighCount) + " aligner and implant enquiries waited over 2 hours, worth " + fmtR0(a.totals.slowHighValue);
+    t.innerHTML = tile("Expensive enquiries over 2 hours", fmtInt(a.totals.slowHighCount), "of " + fmtInt(a.counts.highValue) + " expensive enquiries") +
+                  tile("Value waiting on them", fmtR0(a.totals.slowHighValue), "at the treatment tag value") +
+                  tile("Worst branch", worst ? clean(worst.key) : "—", worst ? fmtR0(worst.value) + " in " + fmtInt(worst.n) + " enquiries" : "") +
+                  tile("Never answered", fmtInt(a.counts.unanswered), "no reply on record at all");
+    ch.innerHTML = barChart(a.slowBranchRows.map(function(b){ return {label:String(b.key).replace(/_/g," "), value:b.value, text:fmtR0(b.value) + " · " + fmtInt(b.n)}; }), {label:"Value of expensive enquiries that waited over 2 hours, by branch"});
+    g.innerHTML = '<span class="lbl">What counts as over 2 hours</span>A first reply later than 120 minutes, or no reply at all. The 120 minutes is a line drawn on the page, not a clinical standard, and it is the same line for every branch so the branches can be compared.';
+    act.innerHTML = '<span class="lbl">What to do first</span>' + (worst
+      ? '<strong>' + clean(worst.key) + '</strong> holds ' + fmtR0(worst.value) + ' of expensive enquiries that waited over 2 hours. That is the branch to put a second receptionist on, or to point at the shared inbox first.'
+      : 'No expensive enquiry waited over 2 hours in this export.');
+  }
+
+  if (i===1){
+    var ow = a.oldestWaiting;
+    head.textContent = fmtR0(a.totals.awaitingValue) + " sitting in waiting for a callback, across " + fmtInt(a.totals.awaitingCount) + " enquiries";
+    t.innerHTML = tile("Value waiting for a callback", fmtR0(a.totals.awaitingValue), fmtInt(a.totals.awaitingCount) + " still open") +
+                  tile("Oldest enquiry", ow ? fmtInt(Math.round((a.asAt - ow.created)/86400000)) + " days" : "—", ow ? clean(ow.branch) + " · " + clean(ow.treatment) : "") +
+                  tile("Worst branch", a.branchRows.slice().sort(function(x,y){ return y.waitingValue-x.waitingValue; })[0] ? clean(a.branchRows.slice().sort(function(x,y){ return y.waitingValue-x.waitingValue; })[0].key) : "—", a.branchRows.slice().sort(function(x,y){ return y.waitingValue-x.waitingValue; })[0] ? fmtR0(a.branchRows.slice().sort(function(x,y){ return y.waitingValue-x.waitingValue; })[0].waitingValue) : "") +
+                  tile("Lost to a drop-off", fmtR0(a.totals.droppedValue), plural(a.totals.droppedCount, "enquiry marked dropped", "enquiries marked dropped"));
+    var wr = a.branchRows.slice().sort(function(x,y){ return y.waitingValue-x.waitingValue; });
+    ch.innerHTML = barChart(wr.map(function(b){ return {label:String(b.key).replace(/_/g," "), value:b.waitingValue, text:fmtR0(b.waitingValue) + " · " + fmtInt(b.waiting)}; }), {label:"Value waiting for a callback, by branch"});
+    g.innerHTML = '<span class="lbl">What this figure is</span>Enquiries whose booking status still reads waiting for a callback, valued at the treatment tag. It is what those enquiries are worth if they book, not money already earned. Waiting time runs to the last date in the export, so the figure does not drift after the export was taken.';
+    act.innerHTML = '<span class="lbl">What to do first</span>' + (ow
+      ? 'Work the oldest first: ' + clean(ow.branch) + ', ' + clean(ow.treatment) + ', waiting since ' + prettyStamp(ow.created) + '. A callback promised and never made is the enquiry most likely to have already booked somewhere else.'
+      : 'Nothing is waiting for a callback in this export.');
+  }
+
+  if (i===2){
+    var worstInbox = a.inboxRows[0];
+    head.textContent = (worstInbox ? clean(worstInbox.key) + " drops " + fmtPct(worstInbox.dropRate) + " of what comes in" : "No drop-offs in this export");
+    t.innerHTML = tile("Worst inbox", worstInbox ? clean(worstInbox.key) : "—", worstInbox ? fmtInt(worstInbox.dropped) + " of " + fmtInt(worstInbox.n) + " dropped" : "") +
+                  tile("Value lost there", worstInbox ? fmtR0(worstInbox.droppedValue) : "—", "at the treatment tag value") +
+                  tile("Inboxes in the export", fmtInt(a.inboxRows.length), "branch WhatsApps, Instagram, website") +
+                  tile("Enquiries with no branch", fmtInt(a.branchRows.filter(function(b){ return b.key==="Unassigned"; }).map(function(b){ return b.n; })[0] || 0), "nobody owns them");
+    ch.innerHTML = barChart(a.inboxRows.map(function(b){ return {label:String(b.key).replace(/_/g," "), value:b.dropRate, text:fmtPct(b.dropRate) + " · " + fmtInt(b.dropped)}; }), {label:"Share of enquiries dropped, by inbox"});
+    g.innerHTML = '<span class="lbl">How the rate is worked out</span>Dropped enquiries divided by all enquiries that arrived on that inbox, in the export. A small inbox can show a high rate from a handful of enquiries, so the count is printed next to the rate.';
+    act.innerHTML = '<span class="lbl">What to do first</span>' + (worstInbox
+      ? clean(worstInbox.key) + ' loses ' + fmtR0(worstInbox.droppedValue) + ' across ' + fmtInt(worstInbox.dropped) + ' enquiries. If that inbox is an Instagram or website feed nobody watches between patients, that is the first one to route into the shared inbox.'
+      : 'No inbox shows a drop-off in this export.');
+  }
+
+  if (i===3){
+    var slowest = a.branchRows.filter(function(b){ return b.median !== null; })[0];
+    head.textContent = "Middle reply time by branch, slowest first";
+    t.innerHTML = tile("Slowest branch", slowest ? clean(slowest.key) : "—", slowest ? fmtMin(slowest.median) + " middle reply time" : "") +
+                  tile("Fastest branch", (function(){ var f=a.branchRows.filter(function(b){ return b.median!==null; }).slice(-1)[0]; return f?clean(f.key):"—"; })(), (function(){ var f=a.branchRows.filter(function(b){ return b.median!==null; }).slice(-1)[0]; return f?fmtMin(f.median):""; })()) +
+                  tile("Never answered", fmtInt(a.counts.unanswered), "no first reply on record") +
+                  tile("Bad timestamps excluded", fmtInt(a.counts.badStamps), "reply before the enquiry");
+    ch.innerHTML = barChart(a.branchRows.filter(function(b){ return b.median !== null; }).map(function(b){
+      return {label:String(b.key).replace(/_/g," ") + " · " + fmtInt(b.answered) + " answered", value:b.median, text:fmtMin(b.median)};
+    }), {label:"Middle reply time by branch, in minutes"});
+    g.innerHTML = '<span class="lbl">What a middle reply time hides</span>The middle is the point where half the enquiries were answered faster and half slower, so it says nothing about the slowest third. A branch can look fine here and still lose its most expensive enquiries, which is why question 1 is measured separately.';
+    act.innerHTML = '<span class="lbl">What to do first</span>' + (slowest
+      ? clean(slowest.key) + ' answers in ' + fmtMin(slowest.median) + ' at the middle, with ' + fmtInt(slowest.unanswered) + ' enquiries never answered. Look at who is on that inbox and when, before adding staff.'
+      : 'No branch has reply times in this export.');
+  }
+}
+
+function renderQuestion(i){
+  STATE.question = i;
+  var chips = el("chips").children;
+  for (var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed", k===i ? "true" : "false");
+  el("ansQ").textContent = "Question " + (i+1) + " of 4";
+  answer(i, STATE.analysis);
+}
+
+function tableHTML(headers, rows){
+  return '<thead><tr>' + headers.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join("") + '</tr></thead>' +
+    '<tbody>' + rows.map(function(r){
+      return '<tr>' + r.map(function(c){
+        var v = (c && c.v !== undefined) ? c.v : c;
+        var k = (c && c.cls) ? ' class="' + c.cls + '"' : '';
+        return '<td' + k + '>' + v + '</td>';
+      }).join("") + '</tr>';
+    }).join("") + '</tbody>';
+}
+
+function renderTables(a){
+  el("tblBranch").innerHTML = tableHTML(
+    ["Branch","Enquiries","Middle reply time","Answered","Never answered","Reply time unusable","Dropped","Drop rate","Value lost","Waiting for callback"],
+    a.branchRows.map(function(b){
+      return [clean(b.key), fmtInt(b.n), fmtMin(b.median), fmtInt(b.answered), fmtInt(b.unanswered), fmtInt(b.bad),
+              fmtInt(b.dropped), {v:fmtPct(b.dropRate), cls:b.dropRate>30?"neg":""}, fmtR0(b.droppedValue), fmtR0(b.waitingValue)];
+    }));
+
+  el("tblInbox").innerHTML = tableHTML(
+    ["Inbox","Enquiries","Middle reply time","Dropped","Drop rate","Value lost","Waiting for callback"],
+    a.inboxRows.map(function(b){
+      return [clean(b.key), fmtInt(b.n), fmtMin(b.median), fmtInt(b.dropped),
+              {v:fmtPct(b.dropRate), cls:b.dropRate>30?"neg":""}, fmtR0(b.droppedValue), fmtR0(b.waitingValue)];
+    }));
+
+  el("tblSlow").innerHTML = tableHTML(
+    ["Enquiry","Branch","Inbox","Treatment","First reply","Value","Booking status"],
+    a.slowList.map(function(c){
+      return [esc(c.id), clean(c.branch), clean(c.inbox), clean(c.treatment),
+              c.minutes === null ? {v:"never answered", cls:"neg"} : (c.minutes > 120 ? {v:fmtMin(c.minutes), cls:"neg"} : fmtMin(c.minutes)),
+              fmtR0(c.value), clean(c.booking)];
+    }));
+
+  el("slowNote").innerHTML = '<span class="lbl">What this list is</span>Every aligner and implant enquiry in the export whose first reply took over 2 hours or never came, worst first. The value is the treatment tag value, not a quote, and the booking status says what happened to it after the reply.';
+  el("chartBranch").innerHTML = barChart(a.branchRows.filter(function(b){ return b.median !== null; }).map(function(b){
+    return {label:String(b.key).replace(/_/g," "), value:b.median, text:fmtMin(b.median)};
+  }), {label:"Middle reply time by branch, in minutes"});
+
+  el("checks").innerHTML = a.checks.map(function(c){
+    return '<li class="' + (c.s==="flag"?"flag":"ok") + '">' + esc(c.t) + '</li>';
+  }).join("");
+}
+
+function recompute(){
+  var m = STATE.model;
+  if (m.errors && m.errors.length){
+    el("kpis").innerHTML = '<div class="kpi alert" style="grid-column:1/-1"><div class="k">Cannot read the file</div><div class="v" style="font-size:16px">' + esc(m.errors.join(" ")) + '</div></div>';
+    return;
+  }
+  var a = analyse(m);
+  STATE.analysis = a;
+  el("asAt").textContent = a.asAt ? ("Records to " + prettyStamp(a.asAt)) : "No dates found";
+  renderKpis(a);
+  renderTables(a);
+  renderQuestion(STATE.question);
+}
+
+/* ---------------- triage rules ---------------- */
+var TRIAGE = {
+  treatments: [
+    {tag:"Aligners_HighValue", value:35000, re:/\b(aligner|aligners|invisalign|clear\s*brace|braces|straighten)\b/i, why:"asks about aligners or braces"},
+    {tag:"Implants_HighValue", value:22000, re:/\b(implant|implants|missing\s*tooth|denture|bridge)\b/i, why:"asks about an implant or a missing tooth"},
+    {tag:"Root_Canal_Urgent", value:6500, re:/\b(pain|painful|ache|toothache|emergency|swelling|swollen|abscess|broke|broken|chipped|bleeding)\b/i, why:"describes pain or an emergency"},
+    {tag:"Checkup_Clean", value:1200, re:/\b(clean|cleaning|check\s*-?\s*up|checkup|scale|polish|whitening)\b/i, why:"asks for a clean or a check-up"}
+  ],
+  aids: [
+    {tag:"Discovery", re:/\bdiscovery\b/i},
+    {tag:"Bonitas", re:/\bbonitas\b/i},
+    {tag:"Momentum", re:/\bmomentum\b/i},
+    {tag:"GEMS", re:/\bgems\b|government\s*employee/i},
+    {tag:"Cash", re:/\bcash\b|pay(ing)?\s*(cash|myself)|no\s*(medical\s*)?aid|self\s*pay/i}
+  ],
+  branches: [
+    {tag:"Sandton", re:/\bsandton\b|\bsandhurst\b|\brivonia\b|\bmorningside\b/i},
+    {tag:"Bryanston", re:/\bbryanston\b|\bdouglasdale\b|\bpetervale\b/i},
+    {tag:"Fourways", re:/\bfourways\b|\blonehill\b|\bdainfern\b|\bbroadacres\b/i}
+  ]
+};
+function triage(text){
+  var out = {treatment:null, value:null, aid:null, branch:null, notes:[]};
+  var hit = null;
+  for (var i=0;i<TRIAGE.treatments.length;i++){ if (TRIAGE.treatments[i].re.test(text)){ hit = TRIAGE.treatments[i]; break; } }
+  if (hit){ out.treatment = hit.tag; out.value = hit.value; out.treatWhy = hit.why; }
+  for (var a=0;a<TRIAGE.aids.length;a++){ if (TRIAGE.aids[a].re.test(text)){ out.aid = TRIAGE.aids[a].tag; break; } }
+  var bm = [];
+  for (var b=0;b<TRIAGE.branches.length;b++){ if (TRIAGE.branches[b].re.test(text)) bm.push(TRIAGE.branches[b].tag); }
+  if (bm.length === 1) out.branch = bm[0];
+  else if (bm.length > 1){ out.branch = null; out.notes.push("Two branch names appear in the message (" + bm.join(" and ") + "), so it is not assigned to either."); }
+  if (!out.treatment) out.notes.push("No treatment word matched, so the message goes to a person rather than being tagged by guesswork.");
+  if (!out.aid) out.notes.push("No medical aid named, so the aid is left unknown rather than assumed.");
+  if (!out.branch) out.notes.push("No branch named, so the message is left unassigned for a person to route.");
+  return out;
+}
+
+/* ---------------- file loading ---------------- */
+function setFieldState(key, state, msg){
+  var f = el("f-" + key);
+  f.className = "field" + (state ? " " + state : "");
+  f.querySelector(".state").textContent = msg;
+}
+function loadFile(){
+  var input = el("in-conv");
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var text = String(reader.result);
+    var t = parseCSV(text);
+    var miss = checkColumns(t, SPEC.conversations);
+    if (miss.length){ setFieldState("conv", "err", "Missing columns: " + miss.join(", ")); return; }
+    setFieldState("conv", "ok", fmtInt(t.rows.length) + " rows read");
+    STATE.model = buildModel({conversations: text});
+    STATE.sourceLabel = "own";
+    el("dataBadgeText").textContent = "Your export · read in this browser";
+    el("dataBadge").style.background = "#86efac";
+    el("dataBadge").style.color = "#06381c";
+    el("sourceNote").textContent = "Showing your export. Nothing was uploaded or stored.";
+    recompute();
+  };
+  reader.onerror = function(){ setFieldState("conv", "err", "Could not read the file"); };
+  reader.readAsText(file);
+}
+function useSample(){
+  STATE.model = buildModel(SAMPLE);
+  STATE.question = 0;
+  STATE.sourceLabel = "sample";
+  el("dataBadgeText").textContent = "Demo workspace · fictional data";
+  el("dataBadge").style.background = "#fbbf24";
+  el("dataBadge").style.color = "#3b2a00";
+  el("sourceNote").textContent = "Showing the built-in sample: one CSV export, 90 days, three branches, fictional.";
+  el("in-conv").value = "";
+  setFieldState("conv", "", "Not loaded — using sample");
+  recompute();
+}
+function renderTriage(){
+  var text = el("in-msg").value || "";
+  var r = triage(text);
+  function box(k, v, n, hand){
+    return '<div class="t' + (hand?' hand':'') + '"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div>' + (n?'<div class="n">' + esc(n) + '</div>':'') + '</div>';
+  }
+  var html = "";
+  html += box("Treatment tag", r.treatment ? r.treatment.replace(/_/g," ") : "Hand to a person", r.treatment ? r.treatWhy : "no treatment word matched", !r.treatment);
+  html += box("Estimated value", r.value ? fmtR0(r.value) : "Not set", r.value ? "from the treatment tag, not a quote" : "no tag, so no value is guessed", !r.value);
+  html += box("Medical aid", r.aid || "Unknown", r.aid ? "named in the message" : "left unknown", !r.aid);
+  html += box("Branch team", r.branch || "Unassigned", r.branch ? "assigned to the " + r.branch + " reception team" : "left for a person to route", !r.branch);
+  el("triageOut").innerHTML = html;
+  el("triageNote").innerHTML = '<span class="lbl">These are rules, not a model</span>Each tag comes from a word list written out above. Nothing is inferred, nothing is scored, and no message is sent anywhere. ' + (r.notes.length ? r.notes.join(" ") : "Everything in this message matched a rule, so nothing was handed to a person.");
+}
+
+/* ---------------- boot ---------------- */
+(function boot(){
+  var chips = el("chips");
+  QUESTIONS.forEach(function(q,i){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = q.q;
+    b.setAttribute("aria-pressed", i===0 ? "true":"false");
+    b.addEventListener("click", function(){ STATE.question = i; renderQuestion(i); });
+    chips.appendChild(b);
+  });
+  el("btnUpload").addEventListener("click", function(){
+    var card = el("uploadCard");
+    card.classList.toggle("hidden");
+    if (!card.classList.contains("hidden")) card.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  el("btnSample").addEventListener("click", useSample);
+  el("in-conv").addEventListener("change", loadFile);
+  el("btnTriage").addEventListener("click", renderTriage);
+  STATE.model = buildModel(SAMPLE);
+  recompute();
+  renderTriage();
+})();
+
+</script>
+</body>
+</html>
