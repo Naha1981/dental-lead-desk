@@ -1000,9 +1000,21 @@ function askSubmit(text){
   render();
 }
 function askModel(q){
+  var all = S.model.conversations;
+  var dropV = 0, waitV = 0, unans = 0, unansV = 0;
+  all.forEach(function(c){
+    if (/drop/i.test(c.booking)) dropV += c.value || 0;
+    if (/await|callback|pending/i.test(c.booking)) waitV += c.value || 0;
+    if (c.state === "unanswered"){ unans++; unansV += c.value || 0; }
+  });
   var digest = {
     asAt: askAsAt() ? askAsAt().toISOString() : null,
-    enquiries: S.model.conversations.length,
+    enquiries: all.length,
+    droppedValue: dropV,
+    waitingValue: waitV,
+    neverAnswered: unans,
+    neverAnsweredValue: unansV,
+    currency: "ZAR",
     branches: askRows(S.model.conversations).map(function(r){ return {branch:r.label, n:r.n, value:r.value, dropped:r.dropped, droppedValue:r.droppedValue, waiting:r.waiting, waitingValue:r.waitingValue, unanswered:r.unanswered, medianReplyMins:r.median, answeredInside15:Math.round(r.sla)}; })
   };
   return fetch(PROXY_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:q, digest:digest})})
@@ -1071,6 +1083,10 @@ function askAnswer(qRaw){
 
   var idm = qRaw.match(/cw[-\s]?(\d{3,4})/i);
   var c = idm ? convById("CW-" + idm[1]) : null;
+  if (!c && /(biggest|largest|most valuable|top)/.test(q) && /(draft|reply|write|respond|book|confirm)/.test(q)){
+    c = convs.filter(function(x){ return x.state === "unanswered" || /await|callback|pending/i.test(x.booking); })
+      .sort(function(a,b){ return (b.value||0) - (a.value||0); })[0] || null;
+  }
   if (c && /(draft|write|reply|respond|answer)/.test(q)) return draftAnswer(c);
   if (c && /(book|booked|confirm)/.test(q)) return bookAnswer(c);
   if (c) return convAnswer(c);
@@ -1081,6 +1097,7 @@ function askAnswer(qRaw){
   if (/(waiting|callback|call back|awaiting|sitting)/.test(q)) return waitingAnswer(convs, w);
   if (/(never answered|unanswered|no reply|nobody replied|ignored)/.test(q)) return unansweredAnswer(convs, w);
   if (/(channel|whatsapp|instagram|website|form|where do)/.test(q)) return channelAnswer(convs, w);
+  if (/(how (is|are) (the|we|things)|how is it going|summary|summarise|summarize|overview|doing)/.test(q)) return summaryAnswer(rows, convs, w);
   if (/(what should i do|what do i do|what first|start with|priority|today)/.test(q)) return todoAnswer(rows, w);
   if (/(how many|count|total number|number of)/.test(q)) return countAnswer(convs, w);
   if (/(biggest|most valuable|top|expensive|largest)/.test(q)) return topAnswer(convs, w);
@@ -1088,7 +1105,8 @@ function askAnswer(qRaw){
   return null;
 }
 function dropAnswer(rows, convs, w){
-  var top = rows.slice().sort(function(a,b){ return b.droppedValue - a.droppedValue; })[0];
+  var named = rows.filter(function(x){ return x.key !== "Unassigned"; });
+  var top = (named.length ? named : rows).slice().sort(function(a,b){ return b.droppedValue - a.droppedValue; })[0];
   var total = rows.reduce(function(s,x){ return s + x.droppedValue; }, 0);
   var mine = convs.filter(function(c){ return (c.branch || "Unassigned") === top.key && /drop/i.test(c.booking); });
   var biggest = mine.slice().sort(function(a,b){ return (b.value||0) - (a.value||0); })[0];
@@ -1111,14 +1129,35 @@ function allTimeNote(top, w){
   if (!all || all.key === top.key) return "";
   return '<div class="say">Across the whole export it is ' + esc(all.label) + ' at ' + rand(all.droppedValue) + ', so this week is not the whole picture.</div>';
 }
+function summaryAnswer(rows, convs, w){
+  var dropV = 0, waitV = 0, unans = 0;
+  convs.forEach(function(c){
+    if (/drop/i.test(c.booking)) dropV += c.value || 0;
+    if (/await|callback|pending/i.test(c.booking)) waitV += c.value || 0;
+    if (c.state === "unanswered") unans++;
+  });
+  var namedRows = rows.filter(function(x){ return x.key !== "Unassigned"; });
+  var slow = (namedRows.length ? namedRows : rows).slice().sort(function(a,b){ return (b.median||0) - (a.median||0); })[0];
+  return {html:
+    '<div class="say">' + rand(dropV) + ' has gone quiet' + (w.label ? ' in ' + esc(w.label) : '') + '.</div>' +
+    '<div class="say">' + fmtInt(convs.length) + ' enquiries, ' + rand(waitV) + ' waiting on a callback, ' + fmtInt(unans) + ' never answered. ' +
+      'The slowest branch is ' + esc(slow.label) + (slow.median === null ? ' with no replies at all' : ' at ' + minsText(slow.median) + ' middle reply') + '.</div>' +
+    askNote(w) + askButton("#b/" + slow.key, "Open " + slow.label)};
+}
 function slowAnswer(rows, w){
-  var top = rows.slice().sort(function(a,b){ return (b.median||0) - (a.median||0); })[0];
-  var fastest = rows.slice().sort(function(a,b){ return (a.median||1e9) - (b.median||1e9); })[0];
+  var named = rows.filter(function(x){ return x.key !== "Unassigned"; });
+  var pool = named.length ? named : rows;
+  var top = pool.slice().sort(function(a,b){ return (b.median||0) - (a.median||0); })[0];
+  var fastest = pool.slice().sort(function(a,b){ return (a.median||1e9) - (b.median||1e9); })[0];
+  var un = rows.filter(function(x){ return x.key === "Unassigned"; })[0];
   return {html:
     '<div class="say">' + esc(top.label) + ' is the slowest branch.</div>' +
     '<div class="fig">' + (top.median === null ? "No replies" : minsText(top.median)) + '</div>' +
     '<div class="say">That is its middle first reply, against ' + (fastest.median === null ? "no replies" : minsText(fastest.median)) + ' at ' + esc(fastest.label) + '. ' +
       Math.round(top.sla) + '% of its enquiries were answered inside 15 minutes.</div>' +
+    (un && un.median !== null && top.median !== null && un.median > top.median
+      ? '<div class="say">Separately, ' + fmtInt(un.n) + ' enquiries still have no branch on them at all, and those sit ' + minsText(un.median) + ' on average. That is an ownership gap, not a branch problem.</div>'
+      : '') +
     askNote(w) + askButton("#b/" + top.key, "Open " + top.label)};
 }
 function waitingAnswer(convs, w){
@@ -1159,7 +1198,8 @@ function channelAnswer(convs, w){
     askNote(w) + askButton("#inbox", "Open the inbox")};
 }
 function todoAnswer(rows, w){
-  var top = rows.slice().sort(function(a,b){ return b.droppedValue - a.droppedValue; })[0];
+  var named = rows.filter(function(x){ return x.key !== "Unassigned"; });
+  var top = (named.length ? named : rows).slice().sort(function(a,b){ return b.droppedValue - a.droppedValue; })[0];
   return {html:
     '<div class="say">Start with ' + esc(top.label) + '.</div>' +
     '<div class="fig">' + rand(top.droppedValue) + '</div>' +
