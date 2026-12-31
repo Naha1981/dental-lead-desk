@@ -966,7 +966,7 @@ function answerFor(i){
     act: "Answer them from the oldest."};
 }
 /* ---------- ask: chat with the desk ---------- */
-var PROXY_URL = ""; /* Cloudflare Worker URL. Empty: answers come from the export only. */
+var PROXY_URL = "https://dental-desk-chat.naha-thabiso.workers.dev/"; /* Cloudflare Worker. No key here: it lives in the Worker. */
 var CH = {log: [], seeded: false};
 
 function chReset(){
