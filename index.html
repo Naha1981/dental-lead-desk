@@ -164,12 +164,13 @@ ul.plain li:first-child{border-top:0;padding-top:0}
 ul.plain li b{color:var(--ink);font-weight:650}
 
 /* ---------- patient chat ---------- */
-.chat{display:flex;flex-direction:column;height:calc(100dvh - 60px - var(--nav-h) - var(--safe-b) - 152px);min-height:420px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.dash{color:var(--muted);font-weight:550}
+.chat{display:flex;flex-direction:column;height:auto;max-height:calc(100dvh - 60px - var(--nav-h) - var(--safe-b) - 152px);min-height:0;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
 .chat-head{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line);background:#fff}
 .chat-head .av{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
 .chat-head b{display:block;font-size:15px}
 .chat-head span{font-size:11.5px;color:var(--green)}
-.chat-body{flex:1;overflow-y:auto;padding:14px 12px;background:#F4F7F6;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.chat-body{flex:1;min-height:0;overflow-y:auto;padding:14px 12px;background:#F4F7F6;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
 .wa{max-width:82%;padding:9px 11px 7px;border-radius:14px;font-size:14.5px;line-height:1.4;box-shadow:0 1px 1px rgba(11,26,24,.06);position:relative}
 .wa.them{align-self:flex-start;background:#fff;border-top-left-radius:5px}
 .wa.me{align-self:flex-end;background:#DCF3EA;border-top-right-radius:5px}
@@ -964,7 +965,7 @@ function pBubble(who, text){
 }
 function resetPatient(){
   P = {log:[], step:0, branch:"Bryanston", treatment:"Aligners", aid:"Discovery", done:false};
-  pBubble("them", "Hi, this is Bryanston Dental on WhatsApp. Tell us what you need and we will get you to the right branch.");
+  pBubble("them", "Hi, this is the practice on WhatsApp. Tell us what you need and we will get you to the right branch.");
   renderChat();
 }
 function patientValue(){
@@ -992,17 +993,19 @@ function renderChat(){
   }).join("");
 
   var name = el("chatName"), av = el("chatAv");
-  if (name) name.textContent = P.branch + " Dental";
-  if (av) av.textContent = P.branch.charAt(0);
+  var known = P.step >= 2;
+  if (name) name.textContent = known ? P.branch + " Dental" : "Dental Desk";
+  if (av) av.textContent = known ? P.branch.charAt(0) : "D";
 
   var did = el("didPanel");
   if (did){
+    var dash = '<span class="dash">\u2014</span>';
     did.innerHTML =
-      '<div class="kv"><span class="k">Tagged</span><span class="v">' + esc(patientTag()) + '</span></div>' +
-      '<div class="kv"><span class="k">Worth</span><span class="v">' + rand(patientValue()) + '</span></div>' +
-      '<div class="kv"><span class="k">Branch</span><span class="v">' + esc(P.branch) + '</span></div>' +
-      '<div class="kv"><span class="k">Medical aid</span><span class="v">' + esc(P.aid) + '</span></div>' +
-      '<div class="kv"><span class="k">The clock</span><span class="v">' + (P.done ? "started" : "starts at the first message") + '</span></div>';
+      '<div class="kv"><span class="k">Tagged</span><span class="v">' + (P.step >= 1 ? esc(patientTag()) : dash) + '</span></div>' +
+      '<div class="kv"><span class="k">Worth</span><span class="v">' + (P.step >= 1 ? rand(patientValue()) : dash) + '</span></div>' +
+      '<div class="kv"><span class="k">Branch</span><span class="v">' + (P.step >= 2 ? esc(P.branch) : dash) + '</span></div>' +
+      '<div class="kv"><span class="k">Medical aid</span><span class="v">' + (P.done ? esc(P.aid) : dash) + '</span></div>' +
+      '<div class="kv"><span class="k">The clock</span><span class="v">' + (P.done ? "started" : (P.log.length > 1 ? "running" : "starts at the first message")) + '</span></div>';
   }
 }
 function patientSays(text){
@@ -1034,7 +1037,7 @@ function patientScreen(){
   return '<div class="page-h"><h1>What the patient sees</h1><div class="sub">A WhatsApp enquiry, start to finish</div></div>' +
     '<div class="patient-grid">' +
       '<div class="chat">' +
-        '<div class="chat-head"><div class="av" id="chatAv">B</div><div><b id="chatName">Bryanston Dental</b><span>online</span></div></div>' +
+        '<div class="chat-head"><div class="av" id="chatAv">D</div><div><b id="chatName">Dental Desk</b><span>online</span></div></div>' +
         '<div class="chat-body" id="chatBody"></div>' +
         '<div class="chat-quick" id="chatQuick"></div>' +
         '<div class="chat-in"><input id="chatInput" placeholder="Type an enquiry" aria-label="Your enquiry">' +
