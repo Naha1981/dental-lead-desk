@@ -900,7 +900,7 @@ function enquiryScreen(id){
       (c.state === "unanswered" ? "no reply sent" : "first reply " + minsText(c.minutes)) + '</span></div>' +
       '<div class="thread">' + thread + '</div></div>' +
 
-    '<div class="composer"><div class="field"><textarea id="replyText" rows="1" placeholder="Write back as ' + esc(branchName) + ' reception"></textarea></div>' +
+    '<div class="composer"><div class="field"><textarea id="replyText" rows="' + (S.draftFor === id ? 6 : 1) + '" placeholder="Write back as ' + esc(branchName) + ' reception">' + (S.draftFor === id ? esc(S.draftText) : "") + '</textarea></div>' +
       '<button class="send" id="sendBtn" aria-label="Send reply">' + svgSend() + '</button></div>' +
 
     '<div class="sec"><div class="sec-h"><h2>Facts</h2></div><div class="card facts">' +
