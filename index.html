@@ -50,8 +50,8 @@ a{color:var(--teal-deep);text-decoration:none}
 .screen{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:14px 16px calc(var(--nav-h) + 24px + var(--safe-b))}
 
 /* ---------- bottom nav ---------- */
-.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:7px 6px calc(7px + var(--safe-b));display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.01em}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:7px 6px calc(7px + var(--safe-b));display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;border-radius:12px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.01em;min-width:0}
 .tab svg{width:23px;height:23px}
 .tab[aria-current="page"]{color:var(--teal-deep)}
 .tab[aria-current="page"] .lbl{font-weight:700}
@@ -218,6 +218,21 @@ ul.plain li b{color:var(--ink);font-weight:650}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* ask chat */
+.ask-chat{display:flex;flex-direction:column;height:auto;max-height:calc(100dvh - 60px - var(--nav-h) - var(--safe-b) - 170px);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.ask-log{padding:14px 12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;background:#F4F7F6}
+.abub{max-width:100%;border-radius:16px;padding:11px 13px;font-size:14.5px;line-height:1.45}
+.abub.me{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:6px;max-width:86%}
+.abub.desk{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.abub .say + .say{margin-top:7px}
+.abub .fig{font-size:27px;font-weight:750;letter-spacing:-.03em;margin:6px 0 4px}
+.abub .hintline{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.abub .draft{white-space:normal;background:#F4F7F6;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px;font-size:14px;line-height:1.5}
+.abub .ask-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.abub .rowline{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;flex-wrap:wrap}
+.abub .rowline span{color:var(--muted)}
+.abub .rowline b{margin-left:auto}
 /* data screen: fill the laptop */
 .data-grid{display:grid;gap:0}
 @media (min-width:900px){
@@ -239,6 +254,10 @@ ul.plain li b{color:var(--ink);font-weight:650}
     <button class="tab" data-nav="inbox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 12.6h3.9l1.4 2.8h4.8l1.4-2.8h3.9"/><path d="M6.2 4.6h11.6l2.2 8v6.2a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 18.8v-6.2z"/></svg>
       <span class="lbl">Inbox</span>
+    </button>
+    <button class="tab" data-nav="ask">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.2c0 3.6-3.6 6.5-8 6.5-1 0-2-.15-2.9-.42L4.4 20l1.1-3.3C4.3 15.5 4 13.9 4 12.2 4 8.6 7.6 5.7 12 5.7s8 2.9 8 6.5Z"/></svg>
+      <span class="lbl">Ask</span>
     </button>
     <button class="tab" data-nav="patient">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.7 18.4h2.6"/></svg>
@@ -946,17 +965,262 @@ function answerFor(i){
     m: "The export cannot show whether these were seen and ignored or never arrived.",
     act: "Answer them from the oldest."};
 }
-function askScreen(i){
-  var ans = answerFor(i);
-  return '<div class="chips q" style="margin-top:2px">' + QS.map(function(item, k){
-      return '<button class="fchip" data-go="#ask/' + k + '" aria-pressed="' + (k === i) + '">' + esc(item.q) + '</button>';
-    }).join("") + '</div>' +
-    '<div class="card hero go" style="margin-top:6px"><div class="label"><span class="dot teal"></span>Answer</div>' +
-      '<div style="font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.25;margin-top:8px">' + esc(ans.h) + '</div>' +
-      (ans.b ? '<div class="foot" style="margin-top:8px">' + esc(ans.b) + '</div>' : '') + '</div>' +
-    '<div class="tiles"><div class="card tile"><div class="k">In rands</div><b style="font-size:17px;line-height:1.3">' + esc(ans.r) + '</b></div>' +
-      '<div class="card tile"><div class="k">Monday</div><b style="font-size:15px;line-height:1.35">' + esc(ans.act) + '</b></div></div>' +
-    '<div class="sec"><div class="card" style="padding:15px"><div class="note-line">' + svgAlert() + '<span>' + esc(ans.m) + '</span></div></div></div>';
+/* ---------- ask: chat with the desk ---------- */
+var PROXY_URL = ""; /* Cloudflare Worker URL. Empty: answers come from the export only. */
+var CH = {log: [], seeded: false};
+
+function chReset(){
+  CH.log = [{who:"desk", html:'<div class="say">Ask me about the enquiries in this export. I answer from it, and I say so when I cannot.</div>' +
+    '<div class="hintline">Try: who dropped the most money this week, or draft a reply to CW-2261</div>'}];
+}
+function askScreen(arg){
+  if (!CH.log.length) chReset();
+  var body = CH.log.map(function(m){ return '<div class="abub ' + m.who + '">' + m.html + '</div>'; }).join("");
+  return '<div class="ask-chat"><div class="ask-log" id="askLog">' + body + '</div>' +
+    '<div class="chat-in"><input id="askInput" placeholder="Ask about your enquiries" aria-label="Your question">' +
+    '<button id="askSend" aria-label="Send">' + svgSend() + '</button></div></div>';
+}
+function askSubmit(text){
+  var q = String(text || "").trim();
+  if (!q) return;
+  CH.log.push({who:"me", html:esc(q)});
+  var res = askAnswer(q);
+  if (res){ CH.log.push({who:"desk", html:res.html}); render(); return; }
+  if (PROXY_URL){
+    CH.log.push({who:"desk", html:'<div class="say">Checking with the model…</div>'});
+    render();
+    askModel(q).then(function(a){
+      CH.log.pop();
+      CH.log.push({who:"desk", html: a ? '<div class="say">' + esc(a) + '</div>' : cantAnswer()});
+      render();
+    });
+    return;
+  }
+  CH.log.push({who:"desk", html:cantAnswer()});
+  render();
+}
+function askModel(q){
+  var digest = {
+    asAt: askAsAt() ? askAsAt().toISOString() : null,
+    enquiries: S.model.conversations.length,
+    branches: askRows(S.model.conversations).map(function(r){ return {branch:r.label, n:r.n, value:r.value, dropped:r.dropped, droppedValue:r.droppedValue, waiting:r.waiting, waitingValue:r.waitingValue, unanswered:r.unanswered, medianReplyMins:r.median, answeredInside15:Math.round(r.sla)}; })
+  };
+  return fetch(PROXY_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:q, digest:digest})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ return j && j.answer ? String(j.answer) : null; })
+    .catch(function(){ return null; });
+}
+function askAsAt(){
+  var t = null;
+  S.model.conversations.forEach(function(c){ if (c.created && (!t || c.created > t)) t = c.created; });
+  return t;
+}
+function askDay(d){ return d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
+function askWindow(q){
+  var asAt = askAsAt();
+  var days = /(this week|past week|last week|last 7 days|7 days)/.test(q) ? 7 :
+             /(today)/.test(q) ? 1 :
+             /(this month|past month|last month|last 30 days|30 days)/.test(q) ? 30 : 0;
+  if (!days) return {from:null, asAt:asAt, days:0, label:null};
+  var from = new Date(asAt.getTime() - (days - 1) * 86400000);
+  from.setHours(0,0,0,0);
+  return {from:from, asAt:asAt, days:days, label: days === 1 ? "today" : "the last " + days + " days"};
+}
+function askIn(c, w){ return !w.from || (c.created && c.created >= w.from); }
+function askNote(w){
+  if (!w.asAt) return "";
+  if (!w.label) return '<div class="hintline">The export runs to ' + esc(prettyStamp(w.asAt)) + '.</div>';
+  return '<div class="hintline">This export ends ' + esc(askDay(w.asAt)) + ' ' + w.asAt.getFullYear() + ', so ' + esc(w.label) + ' means ' + esc(askDay(w.from)) + ' to ' + esc(askDay(w.asAt)) + '.</div>';
+}
+function askRows(list){
+  var g = {};
+  list.forEach(function(c){
+    var k = c.branch || "Unassigned";
+    var x = g[k] = g[k] || {key:k, n:0, value:0, dropped:0, droppedValue:0, waiting:0, waitingValue:0, unanswered:0, fast:0, mins:[]};
+    x.n++; x.value += c.value || 0;
+    if (/drop/i.test(c.booking)){ x.dropped++; x.droppedValue += c.value || 0; }
+    if (/await|callback|pending/i.test(c.booking)){ x.waiting++; x.waitingValue += c.value || 0; }
+    if (c.state === "unanswered") x.unanswered++;
+    if (c.minutes !== null && c.minutes <= 15) x.fast++;
+    if (c.minutes !== null) x.mins.push(c.minutes);
+  });
+  return Object.keys(g).map(function(k){
+    var x = g[k];
+    x.mins.sort(function(a,b){ return a-b; });
+    x.median = x.mins.length ? x.mins[Math.floor(x.mins.length/2)] : null;
+    x.sla = x.n ? x.fast / x.n * 100 : 0;
+    x.label = k === "Unassigned" ? "No branch yet" : branchLabel(k);
+    return x;
+  });
+}
+function askTotal(list, f){ return list.reduce(function(s,c){ return s + (f(c) || 0); }, 0); }
+function askButton(hash, label){ return '<div class="ask-act"><button class="btn ghost sm" data-go="' + esc(hash) + '">' + esc(label) + '</button></div>'; }
+function cantAnswer(){
+  var can = "I can answer: who dropped the most money, which branch is slowest, how much is waiting on a callback, how many were never answered, which channel loses the most, the biggest open enquiries, what to do first, or a draft reply to one enquiry (say CW-2104).";
+  if (!PROXY_URL){
+    return '<div class="say"><b>I cannot answer that from the export.</b> I answer only from your own enquiry data, and nothing in it answers this. A free-form answer needs a model behind the proxy, and this page has no proxy configured, so I will not make one up.</div>' +
+      '<div class="hintline">' + esc(can) + '</div>';
+  }
+  return '<div class="say"><b>I could not get an answer from the model.</b> I will not guess at figures. Try one of these instead.</div><div class="hintline">' + esc(can) + '</div>';
+}
+function askAnswer(qRaw){
+  var q = " " + qRaw.toLowerCase().replace(/\s+/g, " ") + " ";
+  var w = askWindow(q);
+  var convs = S.model.conversations.filter(function(c){ return askIn(c, w); });
+  if (!convs.length) return {html:'<div class="say">There is nothing in the export for that period. It ends ' + esc(prettyStamp(askAsAt())) + '.</div>'};
+
+  var idm = qRaw.match(/cw[-\s]?(\d{3,4})/i);
+  var c = idm ? convById("CW-" + idm[1]) : null;
+  if (c && /(draft|write|reply|respond|answer)/.test(q)) return draftAnswer(c);
+  if (c && /(book|booked|confirm)/.test(q)) return bookAnswer(c);
+  if (c) return convAnswer(c);
+
+  var rows = askRows(convs);
+  if (/(drop|dropped|dropping|lost|lose|losing|leak|waste)/.test(q)) return dropAnswer(rows, convs, w);
+  if (/(slow|slowest|worst|bottleneck|reply time|responding)/.test(q)) return slowAnswer(rows, w);
+  if (/(waiting|callback|call back|awaiting|sitting)/.test(q)) return waitingAnswer(convs, w);
+  if (/(never answered|unanswered|no reply|nobody replied|ignored)/.test(q)) return unansweredAnswer(convs, w);
+  if (/(channel|whatsapp|instagram|website|form|where do)/.test(q)) return channelAnswer(convs, w);
+  if (/(what should i do|what do i do|what first|start with|priority|today)/.test(q)) return todoAnswer(rows, w);
+  if (/(how many|count|total number|number of)/.test(q)) return countAnswer(convs, w);
+  if (/(biggest|most valuable|top|expensive|largest)/.test(q)) return topAnswer(convs, w);
+  if (/(worth|value|money|pipeline|open|rand)/.test(q)) return moneyAnswer(convs, w);
+  return null;
+}
+function dropAnswer(rows, convs, w){
+  var top = rows.slice().sort(function(a,b){ return b.droppedValue - a.droppedValue; })[0];
+  var total = rows.reduce(function(s,x){ return s + x.droppedValue; }, 0);
+  var mine = convs.filter(function(c){ return (c.branch || "Unassigned") === top.key && /drop/i.test(c.booking); });
+  var biggest = mine.slice().sort(function(a,b){ return (b.value||0) - (a.value||0); })[0];
+  var why = [];
+  if (top.sla < 50) why.push("only " + Math.round(top.sla) + "% of its enquiries were answered inside 15 minutes");
+  else if (top.median !== null) why.push("the middle reply there is " + minsText(top.median) + ", so speed is not the whole story");
+  if (top.unanswered) why.push(plural(top.unanswered, "enquiry", "enquiries") + " never got an answer");
+  if (!why.length) why.push("every enquiry there got a reply, so the gap is after the quote: the ones that went quiet were never followed up");
+  return {html:
+    '<div class="say">' + esc(top.label) + ' dropped the most.</div>' +
+    '<div class="fig">' + rand(top.droppedValue) + '</div>' +
+    '<div class="say">' + plural(top.dropped, "enquiry", "enquiries") + ' went quiet there, out of ' + rand(total) + ' dropped across the practice. ' +
+      'Why: ' + why.join(", ") + '. The largest single one is ' + esc(biggest.id) + ' at ' + rand(biggest.value) + '.</div>' +
+    allTimeNote(top, w) +
+    askNote(w) + askButton("#b/" + top.key, "Open " + top.label)};
+}
+function allTimeNote(top, w){
+  if (!w.from) return "";
+  var all = askRows(S.model.conversations).sort(function(a,b){ return b.droppedValue - a.droppedValue; })[0];
+  if (!all || all.key === top.key) return "";
+  return '<div class="say">Across the whole export it is ' + esc(all.label) + ' at ' + rand(all.droppedValue) + ', so this week is not the whole picture.</div>';
+}
+function slowAnswer(rows, w){
+  var top = rows.slice().sort(function(a,b){ return (b.median||0) - (a.median||0); })[0];
+  var fastest = rows.slice().sort(function(a,b){ return (a.median||1e9) - (b.median||1e9); })[0];
+  return {html:
+    '<div class="say">' + esc(top.label) + ' is the slowest branch.</div>' +
+    '<div class="fig">' + (top.median === null ? "No replies" : minsText(top.median)) + '</div>' +
+    '<div class="say">That is its middle first reply, against ' + (fastest.median === null ? "no replies" : minsText(fastest.median)) + ' at ' + esc(fastest.label) + '. ' +
+      Math.round(top.sla) + '% of its enquiries were answered inside 15 minutes.</div>' +
+    askNote(w) + askButton("#b/" + top.key, "Open " + top.label)};
+}
+function waitingAnswer(convs, w){
+  var list = convs.filter(function(c){ return /await|callback|pending/i.test(c.booking); });
+  var value = askTotal(list, function(c){ return c.value; });
+  var oldest = list.slice().sort(function(a,b){ return a.created - b.created; })[0];
+  if (!list.length) return {html:'<div class="say">Nobody is waiting on a callback in this period.</div>' + askNote(w)};
+  return {html:
+    '<div class="say">' + plural(list.length, "enquiry is", "enquiries are") + ' waiting on a callback.</div>' +
+    '<div class="fig">' + rand(value) + '</div>' +
+    '<div class="say">The oldest is ' + esc(oldest.id) + ' from ' + esc(prettyStamp(oldest.created)) + ', worth ' + rand(oldest.value) + '.</div>' +
+    askNote(w) + askButton("#inbox", "Open the inbox")};
+}
+function unansweredAnswer(convs, w){
+  var list = convs.filter(function(c){ return c.state === "unanswered"; });
+  var value = askTotal(list, function(c){ return c.value; });
+  return {html:
+    '<div class="say">' + plural(list.length, "enquiry", "enquiries") + ' never got a single reply.</div>' +
+    '<div class="fig">' + rand(value) + '</div>' +
+    '<div class="say">Those are counted as unanswered, never as a fast reply, and they are the first thing to clear.</div>' +
+    askNote(w) + askButton("#inbox", "Open the inbox")};
+}
+function channelAnswer(convs, w){
+  var g = {};
+  convs.forEach(function(c){
+    var k = channelLabel(channelOf(c.inbox));
+    var x = g[k] = g[k] || {key:k, n:0, dropped:0, droppedValue:0};
+    x.n++; if (/drop/i.test(c.booking)){ x.dropped++; x.droppedValue += c.value || 0; }
+  });
+  var rows = Object.keys(g).map(function(k){ var x = g[k]; x.rate = x.n ? x.dropped / x.n * 100 : 0; return x; })
+    .sort(function(a,b){ return b.droppedValue - a.droppedValue; });
+  var top = rows[0];
+  return {html:
+    '<div class="say">' + esc(top.key) + ' loses the most money.</div>' +
+    '<div class="fig">' + rand(top.droppedValue) + '</div>' +
+    '<div class="say">' + plural(top.dropped, "enquiry", "enquiries") + ' of ' + fmtInt(top.n) + ' dropped, ' + Math.round(top.rate) + '% of that channel. ' +
+      'Next is ' + esc(rows[1].key) + ' at ' + rand(rows[1].droppedValue) + '.</div>' +
+    askNote(w) + askButton("#inbox", "Open the inbox")};
+}
+function todoAnswer(rows, w){
+  var top = rows.slice().sort(function(a,b){ return b.droppedValue - a.droppedValue; })[0];
+  return {html:
+    '<div class="say">Start with ' + esc(top.label) + '.</div>' +
+    '<div class="fig">' + rand(top.droppedValue) + '</div>' +
+    '<div class="say">' + plural(top.dropped, "enquiry", "enquiries") + ' went quiet there. Put a named receptionist on it from 08:00 and check the first reply time at 13:00. ' +
+      'That is the same instruction the branch screen carries.</div>' +
+    askNote(w) + askButton("#b/" + top.key, "Open " + top.label)};
+}
+function countAnswer(convs, w){
+  var un = convs.filter(function(c){ return c.state === "unanswered"; }).length;
+  var wt = convs.filter(function(c){ return /await|callback|pending/i.test(c.booking); }).length;
+  var dp = convs.filter(function(c){ return /drop/i.test(c.booking); }).length;
+  return {html:
+    '<div class="say">' + fmtInt(convs.length) + ' enquiries' + (w.label ? ' in ' + esc(w.label) : '') + '.</div>' +
+    '<div class="say">' + fmtInt(un) + ' never answered, ' + fmtInt(wt) + ' waiting on a callback, ' + fmtInt(dp) + ' dropped.</div>' +
+    askNote(w) + askButton("#inbox", "Open the inbox")};
+}
+function topAnswer(convs, w){
+  var list = convs.filter(function(c){ return c.state === "unanswered" || /await|callback|pending/i.test(c.booking); })
+    .sort(function(a,b){ return (b.value||0) - (a.value||0); }).slice(0, 3);
+  return {html:
+    '<div class="say">The biggest enquiries still open' + (w.label ? ' in ' + esc(w.label) : '') + '.</div>' +
+    list.map(function(c){
+      return '<div class="rowline"><button class="btn ghost sm" data-go="#e/' + esc(c.id) + '">' + esc(c.id) + '</button>' +
+        '<span>' + esc(branchLabel(c.branch)) + ' · ' + esc(treatmentText(c.treatment)) + '</span><b>' + rand(c.value) + '</b></div>';
+    }).join("") + askNote(w)};
+}
+function moneyAnswer(convs, w){
+  var open = convs.filter(function(c){ return c.state === "unanswered" || /await|callback|pending/i.test(c.booking); });
+  var value = askTotal(open, function(c){ return c.value; });
+  var dropped = askTotal(convs.filter(function(c){ return /drop/i.test(c.booking); }), function(c){ return c.value; });
+  return {html:
+    '<div class="say">' + rand(value) + ' is still open' + (w.label ? ' in ' + esc(w.label) : '') + '.</div>' +
+    '<div class="say">' + plural(open.length, "enquiry", "enquiries") + ' are unanswered or waiting on a callback. A further ' + rand(dropped) + ' was dropped.</div>' +
+    askNote(w) + askButton("#inbox", "Open the inbox")};
+}
+function convAnswer(c){
+  return {html:
+    '<div class="say">' + esc(c.id) + ' is worth ' + rand(c.value) + '.</div>' +
+    '<div class="say">' + esc(statusOf(c)) + ' · ' + esc(branchLabel(c.branch)) + ' · ' + esc(channelLabel(channelOf(c.inbox))) + ' · ' + esc(treatmentText(c.treatment)) + '. ' +
+      (c.state === "unanswered" ? "Nobody has replied." : "First reply took " + minsText(c.minutes) + ".") + '</div>' +
+    askButton("#e/" + c.id, "Open " + c.id)};
+}
+function draftAnswer(c){
+  var branch = c.branch && c.branch !== "Unassigned" ? branchLabel(c.branch) : "the practice";
+  var treat = treatmentText(c.treatment);
+  var text = "Hi there\n\nThanks for your enquiry about " + treat.toLowerCase() + ". I can give you the exact price at a 15 minute consult, because the final figure depends on the scan.\n\n" +
+    "We have two slots tomorrow: 09:20 and 14:00. Which one suits you? If you send me your medical aid name and number, I will check what it covers before you come in.\n\n" +
+    (c.branch && c.branch !== "Unassigned" ? branch + " reception" : "Reception");
+  S.draftFor = c.id; S.draftText = text;
+  return {html:
+    '<div class="say">Draft for ' + esc(c.id) + '. Nothing is sent until you press send in the thread.</div>' +
+    '<div class="draft">' + esc(text).replace(/\n/g, "<br>") + '</div>' +
+    '<div class="hintline">No price is quoted to the patient. The figure in this app is an estimate from the treatment tag, not a quote.</div>' +
+    askButton("#e/" + c.id, "Open " + c.id + " with the draft")};
+}
+function bookAnswer(c){
+  S.booked[c.id] = true;
+  return {html:
+    '<div class="say">' + esc(c.id) + ' is marked booked.</div>' +
+    '<div class="say">' + rand(c.value) + ' moves out of the open money. The branch still confirms the time with the patient.</div>' +
+    askButton("#e/" + c.id, "Open " + c.id)};
 }
 /* ---------- what the patient sees ---------- */
 var P = {log:[], step:0, branch:"Bryanston", treatment:"Aligners", aid:"Discovery", done:false};
@@ -1100,13 +1364,13 @@ function render(){
   }
   else if (r.name === "patient"){ html = patientScreen(); header = brandHeader(); }
   else if (r.name === "data"){ html = dataScreen(); header = brandHeader(); }
-  else if (r.name === "ask"){ html = askScreen(parseInt(r.arg || "0", 10)); header = drillHeader("Ask the export", "From the export only", "#home"); }
+  else if (r.name === "ask"){ html = askScreen(r.arg); header = drillHeader("Ask your desk", "From your export", "#home"); }
   else { html = homeScreen(); header = brandHeader(); }
 
   el("topbar").innerHTML = header;
   el("screen").innerHTML = html;
 
-  var active = (r.name === "e" || r.name === "inbox") ? "inbox" : r.name === "patient" ? "patient" : r.name === "data" ? "data" : "home";
+  var active = (r.name === "e" || r.name === "inbox") ? "inbox" : r.name === "patient" ? "patient" : r.name === "data" ? "data" : r.name === "ask" ? "ask" : "home";
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
     if (t.getAttribute("data-nav") === active) t.setAttribute("aria-current", "page");
     else t.removeAttribute("aria-current");
@@ -1137,6 +1401,17 @@ function bind(r){
   var rt = el("replyText");
   if (rt) rt.onkeydown = function(e){ if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendReply(r.arg); } };
 
+  if (r.name === "ask"){
+    var ai = el("askInput"), asb = el("askSend");
+    if (asb) asb.onclick = function(){ var v = ai ? ai.value : ""; if (ai) ai.value = ""; askSubmit(v); };
+    if (ai) ai.onkeydown = function(e){ if (e.key === "Enter"){ e.preventDefault(); var v = this.value; this.value = ""; askSubmit(v); } };
+    var lg = el("askLog");
+    if (lg) lg.scrollTop = lg.scrollHeight;
+    if (r.arg && !CH.seeded){
+      var k = parseInt(r.arg, 10);
+      if (!isNaN(k) && QS[k]){ CH.seeded = true; askSubmit(QS[k].q); return; }
+    }
+  }
   if (r.name === "patient"){
     if (!P.log.length) resetPatient(); else renderChat();
     var q = el("chatQuick");
